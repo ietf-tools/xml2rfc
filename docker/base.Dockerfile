@@ -1,4 +1,4 @@
-FROM ubuntu:jammy
+FROM ubuntu:resolute
 LABEL maintainer="IETF Tools Team <tools-discuss@ietf.org>"
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -24,14 +24,17 @@ RUN apt-get update --fix-missing && \
         wget \
         unzip \
         locales \
-        python3.10 \
-        python3.10-dev \
-        python3-pip \
-        python3.10-distutils && \
+        python3 \
+        python3-dev \
+        python3-venv && \
     locale-gen en_US.UTF-8 && \
     rm -rf /var/lib/apt/lists/* /var/log/dpkg.log && \
     apt-get autoremove -y && \
     apt-get clean -y
+
+# Use a virtual environment, as the system Python is externally managed (PEP 668)
+RUN python3 -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
 
 # Install required fonts
 RUN mkdir -p ~/.fonts/opentype /tmp/fonts && \

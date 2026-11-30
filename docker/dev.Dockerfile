@@ -9,7 +9,7 @@ WORKDIR /root
 # libxml2-dev and libxslt-dev are requirements for lxml under Python 3.11
 RUN apt-get update --fix-missing && \
     apt-get install -y software-properties-common && \
-    add-apt-repository ppa:deadsnakes/ppa && \
+    add-apt-repository -y ppa:deadsnakes/ppa && \
     apt-get install -y --fix-missing \
         git \
         vim \
