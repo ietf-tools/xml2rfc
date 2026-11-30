@@ -49,7 +49,7 @@ RUN mkdir -p ~/.fonts/opentype /tmp/fonts && \
 COPY pyproject.toml README.md LICENSE Makefile configtest.py .
 
 # Install & update build tools
-RUN pip3 install --upgrade \
+RUN pip install --upgrade \
     pip \
     setuptools \
     wheel
