@@ -32,7 +32,7 @@ RUN apt-get update --fix-missing && \
     apt-get clean -y
 
 # Install tox
-RUN pip3 install tox
+RUN pip install tox
 
 # git config
 RUN git config --global --add safe.directory /root/xml2rfc
