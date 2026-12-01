@@ -11,6 +11,7 @@ RUN apt-get update --fix-missing && \
     apt-get install -y software-properties-common && \
     add-apt-repository -y ppa:deadsnakes/ppa && \
     apt-get install -y --fix-missing \
+        build-essential \
         git \
         vim \
         less \
