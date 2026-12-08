@@ -1431,7 +1431,8 @@ class PrepToolWriter(BaseV3Writer):
             return None, None
 
         item = e.get('item')
-        sub  = e.get('subitem')
+        # An empty subitem is the same as no subitem
+        sub  = e.get('subitem') or None
         self.iref_number += 1
         if not item:
             self.err(e, "Expected <iref> to have an item= attribute, but found none")
@@ -2162,7 +2163,8 @@ class PrepToolWriter(BaseV3Writer):
             """
             binned_subs = bin_item_entries(sub_elements, bin_by='sub')
             sub_dl = self.element('dl', spacing='compact')
-            for sub in sorted(binned_subs):
+            # sort subitems the same way as items
+            for sub in sorted(binned_subs, key=str.casefold):
                 entries = binned_subs[sub]
                 for elt in entry_dt_dd(sub, entries, 22):
                     sub_dl.append(elt)
@@ -2234,7 +2236,7 @@ class PrepToolWriter(BaseV3Writer):
             # remove duplicate entries
             entries = {}
             for entry in self.index_entries:
-                uniq_key = (entry.item, entry.anchor)
+                uniq_key = (entry.item, entry.sub, entry.anchor)
                 entries.setdefault(uniq_key, entry)  # keeps only the first for each key
             self.index_entries = list(entries.values())
             #
