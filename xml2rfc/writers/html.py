@@ -41,6 +41,46 @@ from xml2rfc.utils import namespaces, is_htmlblock, find_duplicate_html_ids, sdi
 
 seen = set()
 
+XML_LANG = '{%s}lang' % namespaces['xml']
+
+def copy_lang(h, x):
+    "Carry the xml:lang of source element x through to the HTML element h."
+    lang = x.get(XML_LANG)
+    if lang:
+        h.set('lang', lang)
+
+def contact_part_lang(x):
+    """Return the language of a part of an <author> or <contact>: its own
+    xml:lang, or that of the nearest enclosing <postal> or <address>.  The
+    language of the <author> or <contact> itself is not considered here."""
+    while x is not None and x.tag not in ('author', 'contact'):
+        lang = x.get(XML_LANG)
+        if lang:
+            return lang
+        x = x.getparent()
+    return None
+
+def set_name_lang(h, lang):
+    """Set the language of a name built by wrap_ascii().  The language
+    applies to the name as given, not to its ascii equivalent."""
+    if lang:
+        nonascii = h.find("span[@class='non-ascii']")
+        (h if nonascii is None else nonascii).set('lang', lang)
+
+# mapping from postal address element tags to address fields
+address_element_fields = {
+    'extaddr':      'extended_address',
+    'street':       'street_address',
+    'postalLine':   'street_address',
+    'pobox':        'street_address',
+    'cityarea':     'city_area',
+    'city':         'city',
+    'region':       'country_area',
+    'code':         'postal_code',
+    'sortingcode':  'sorting_code',
+    'country':      'country_name',
+}
+
 def wrap(h, tag, **kwargs):
     w = build(tag, **kwargs)
     w.append(h)
@@ -141,6 +181,7 @@ class ExtendingElementMaker(ClassElementMaker):
             if not elem.text or elem.text.strip() == '':
                 elem.text = precursor.text
             elem.tail = precursor.tail
+            copy_lang(elem, precursor)
         if parent != None:
             parent.append(child)
         if is_block and (elem.tail is None or elem.tail.strip() == ''):
@@ -158,7 +199,7 @@ mdash   = '\u2014'
 # Address formatting functions, based on i18naddress functions, but rewritten to
 # produce html entities, rather than text lines.
 
-def _format_address_line(line_format, address, rules):
+def _format_address_line(line_format, address, rules, langs={}):
     def _get_field(name):
         field = []
         value = address.get(name, '')
@@ -174,6 +215,8 @@ def _format_address_line(line_format, address, rules):
                         classes=address_hcard_properties[name])
             if span == None:
                 span = build.span(value, classes=address_hcard_properties[name])
+            if langs.get(name):
+                span.set('lang', langs[name])
             field.append(span)
         return field
 
@@ -193,7 +236,7 @@ def _format_address_line(line_format, address, rules):
     values = values[i:]
     return values
 
-def format_address(address, latin=False, normalize=False):
+def format_address(address, latin=False, normalize=False, langs={}):
     def hasword(item):
         if item is None:
             return False
@@ -202,7 +245,7 @@ def format_address(address, latin=False, normalize=False):
     address_format, rules = get_address_format_rules(address, latin, normalize)
     address_line_formats = address_format.split('%n')
     address_lines = [
-        build.div(*_format_address_line(lf, address, rules), dir='auto')
+        build.div(*_format_address_line(lf, address, rules, langs), dir='auto')
         for lf in address_line_formats]
     address_lines = filter(hasword, address_lines)
     return address_lines
@@ -332,13 +375,14 @@ class HtmlWriter(BaseV3Writer):
 
     def address_line_renderer(self, h, x, classes=None):
         if x.text:
-            div = build.div(build.span(x.text.strip(), classes=classes))
+            div = build.div(build.span(x.text.strip(), classes=classes), lang=contact_part_lang(x))
             h.append(div)
         else:
             div = None
         return div
 
     def inline_text_renderer(self, h, x):
+        copy_lang(h, x)
         h.text = x.text.lstrip() if x.text else ''
         children = list(x.getchildren())
         if children:
@@ -395,10 +439,13 @@ class HtmlWriter(BaseV3Writer):
     #    and Internet-Drafts differently from one another (if needed):
     # 
     #    <html lang="en" class="RFC">
+    #
+    #    If the <rfc> element has an xml:lang attribute, its value is used
+    #    as the language tag instead of "en".
 
         classes = ' '.join( i.get('name') for i in x.xpath('./front/seriesInfo') )
         #
-        html = h if h != None else build.html(classes=classes, lang='en')
+        html = h if h != None else build.html(classes=classes, lang=x.get(XML_LANG) or 'en')
         self.html_root = html
 
     # 6.3.  <head> Element
@@ -1046,13 +1093,16 @@ class HtmlWriter(BaseV3Writer):
             if o != None and o.get('showOnFrontPage') == 'true':
                 org, ascii  = short_org_name_set(x)
                 if org:
-                    div.append(wrap_ascii('div', org, ascii, None, classes='org'))
+                    org_div = wrap_ascii('div', org, ascii, None, classes='org')
+                    copy_lang(org_div, o)
+                    div.append(org_div)
             return div
 
     # New handling for inline <contact>
         elif p.tag == 't':
             name, ascii = full_author_name_set(x)
             span = wrap_ascii('span', name, ascii, '', classes='contact-name')
+            set_name_lang(span, x.get(XML_LANG))
             span.tail = x.tail
             h.append(span)
             return span
@@ -1130,6 +1180,10 @@ class HtmlWriter(BaseV3Writer):
                     self.render(ascii_div, c)
                 add.div(addr, None, 'Additional contact information:', classes='alternative-contact')
                 nonasc_div = add.div(addr, None, classes='non-ascii')
+                # The language applies to the contact information as
+                # given, not to its ascii equivalent.
+                if addr.get('lang'):
+                    nonasc_div.set('lang', addr.attrib.pop('lang'))
                 for c in x.getchildren():
                     self.render(nonasc_div, c)
             else:
@@ -1179,6 +1233,12 @@ class HtmlWriter(BaseV3Writer):
                 name, ascii = ref_author_name_first(x)
             # Get a span Element.
             span = wrap_ascii('span', name, ascii, role, classes='refAuthor')
+            lang = x.get(XML_LANG)
+            if not lang and not (x.get('fullname') or x.get('surname')):
+                # The name shown is that of the organization
+                o = x.find('organization')
+                lang = o.get(XML_LANG) if o is not None else None
+            set_name_lang(span, lang)
 
             # Now determine whether the span should be trailed by a conjunction.
             tail = span.tail or ''
@@ -1502,11 +1562,11 @@ class HtmlWriter(BaseV3Writer):
                 div = h[-1]
                 sib = div[-1]
                 sib.tail = sib.tail+', ' if sib.tail else ', '
-                div.append(build.a(value, href='mailto:%s'%value, classes=cls))
+                div.append(build.a(value, href='mailto:%s'%value, classes=cls, lang=contact_part_lang(x)))
             else:
                 div = add.div(h, None,
                             build.span("Email:"), '\n',
-                            build.a(value, href='mailto:%s'%value, classes=cls),
+                            build.a(value, href='mailto:%s'%value, classes=cls, lang=contact_part_lang(x)),
                             classes=cls,
                         )
             return div
@@ -1993,7 +2053,7 @@ class HtmlWriter(BaseV3Writer):
             cls = 'tel'
             div = add.div(h, None,
                         build.span("Phone:"), '\n',
-                        build.a(value, href='tel:%s'%value, classes=cls),
+                        build.a(value, href='tel:%s'%value, classes=cls, lang=contact_part_lang(x)),
                         classes=cls,
                     )
             return div
@@ -2052,7 +2112,24 @@ class HtmlWriter(BaseV3Writer):
                 latin = True
             align = 'left' if latin else get_bidi_alignment(adr)
             normalize = latin and x.get('asciiOrder') == 'normalized'
-            for item in format_address(adr, latin=latin, normalize=normalize):
+            langs = {}
+            if h.get('class') != 'ascii':
+                # The languages apply to the address as given, not to its
+                # ascii equivalent.
+                o = x.getparent().getparent().find('organization')
+                if o is not None:
+                    langs['company_name'] = o.get(XML_LANG)
+                found = {}
+                for c in x.getchildren():
+                    field = address_element_fields.get(c.tag)
+                    if field and c.text and c.text.strip():
+                        found.setdefault(field, set()).add(contact_part_lang(c))
+                for field, values in found.items():
+                    # Several elements can end up in one field; only give
+                    # the language if they agree on it.
+                    if len(values) == 1:
+                        langs[field] = values.pop()
+            for item in format_address(adr, latin=latin, normalize=normalize, langs=langs):
                 item.set('class', align)
                 h.append(item)
         else:
@@ -2610,6 +2687,7 @@ class HtmlWriter(BaseV3Writer):
         if self.part == 'references':
             if title:
                 span = wrap_ascii('span', clean_text(title), ascii, '', classes='refTitle')
+                copy_lang(span, x)
                 h.append(span)
                 return span
         else:
@@ -2618,6 +2696,7 @@ class HtmlWriter(BaseV3Writer):
                 h1 = build.h1("RFC %s" % rfc_number, id='rfcnum')
                 h.append(h1)
             h1 = build.h1(title, id='title')
+            copy_lang(h1, x)
             h.append(h1)
             return h1
 
@@ -2645,6 +2724,7 @@ class HtmlWriter(BaseV3Writer):
     #    "true", a CSS class of "ulEmpty" will be added.
     def render_ul(self, h, x):
         ul = build.ul()
+        copy_lang(ul, x)
         p = x.getparent()
         panchor = p.get('anchor')
         classes = h.get('class', '')
@@ -2780,7 +2860,7 @@ class HtmlWriter(BaseV3Writer):
             cls = 'url'
             div = add.div(h, None,
                         build.span("URI:"), '\n',
-                        build.a(value, href=value, classes=cls),
+                        build.a(value, href=value, classes=cls, lang=contact_part_lang(x)),
                         classes=cls,
                     )
             return div

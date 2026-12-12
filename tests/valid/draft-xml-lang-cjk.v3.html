@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en" class="Internet-Draft">
+<head>
+<meta charset="utf-8">
+<meta content="Common,Han,Hangul,Hiragana,Katakana,Latin" name="scripts">
+<meta content="initial-scale=1.0" name="viewport">
+<title>Language Tagging Test: Chinese, Japanese, and Korean</title>
+<meta content="王小明 (Wang Xiaoming)" name="author">
+<meta content="陳怡君 (Chen Yi-Chun)" name="author">
+<meta content="田中 太郎 (Taro Tanaka)" name="author">
+<meta content="김민준 (Kim Min-jun)" name="author">
+<meta content="
+       This document exercises the xml:lang attribute with Simplified
+      Chinese, Traditional Chinese, Japanese, and Korean text.  It is a
+      test input for xml2rfc and is not intended for publication. 
+       本文档用于测试语言标记。 
+       本文件用於測試語言標記。 
+       この文書は言語タグのテスト用です。 
+       이 문서는 언어 태그를 시험하기 위한 것입니다. 
+    " name="description">
+<meta content="xml2rfc 3.29.0" name="generator">
+<meta content="draft-xml-lang-cjk-00" name="ietf.draft">
+<link href="draft-xml-lang-cjk.xml" rel="alternate" type="application/rfc+xml">
+<link href="#copyright" rel="license">
+<link href="xml2rfc.css" rel="stylesheet">
+<link href="rfc-local.css" rel="stylesheet" type="text/css">
+</head>
+<body class="xml2rfc">
+<script src="metadata.min.js"></script>
+<table class="ears">
+<thead><tr>
+<td class="left">Internet-Draft</td>
+<td class="center">xml:lang CJK Test</td>
+<td class="right">December 2026</td>
+</tr></thead>
+<tfoot><tr>
+<td class="left">Wang, et al.</td>
+<td class="center">Expires June 15, 2027</td>
+<td class="right">[Page]</td>
+</tr></tfoot>
+</table>
+<div id="external-metadata" class="document-information"></div>
+<div id="internal-metadata" class="document-information">
+<dl id="identifiers">
+<dt class="label-workgroup">Workgroup:</dt>
+<dd class="workgroup">Network Working Group</dd>
+<dt class="label-internet-draft">Internet-Draft:</dt>
+<dd class="internet-draft">draft-xml-lang-cjk-00</dd>
+<dt class="label-published">Published:</dt>
+<dd class="published">
+<time datetime="2026-12-12" class="published">December 12, 2026</time>
+    </dd>
+<dt class="label-intended-status">Intended Status:</dt>
+<dd class="intended-status">Informational</dd>
+<dt class="label-expires">Expires:</dt>
+<dd class="expires"><time datetime="2027-06-15">June 15, 2027</time></dd>
+<dt class="label-authors">Authors:</dt>
+<dd class="authors">
+<div class="author" lang="zh-Hans">
+      <div class="author-name">
+<span class="non-ascii">小明 王</span> (<span class="ascii">X. Wang</span>)</div>
+<div class="org" lang="zh-Hans">
+<span class="non-ascii">示例科技有限公司</span> (<span class="ascii">Example Technology Co., Ltd.</span>)</div>
+</div>
+<div class="author" lang="zh-Hant">
+      <div class="author-name">
+<span class="non-ascii">怡君 陳</span> (<span class="ascii">Y. Chen</span>)</div>
+<div class="org" lang="zh-Hant">
+<span class="non-ascii">範例科技股份有限公司</span> (<span class="ascii">Example Technology Inc.</span>)</div>
+</div>
+<div class="author" lang="ja">
+      <div class="author-name">
+<span class="non-ascii">太郎 田中</span> (<span class="ascii">T. Tanaka</span>)</div>
+<div class="org" lang="ja">
+<span class="non-ascii">株式会社サンプル</span> (<span class="ascii">Example Corporation</span>)</div>
+</div>
+<div class="author" lang="ko">
+      <div class="author-name">
+<span class="non-ascii">민준 김</span> (<span class="ascii">M. Kim</span>)</div>
+<div class="org" lang="ko">
+<span class="non-ascii">주식회사 예시</span> (<span class="ascii">Example Co., Ltd.</span>)</div>
+</div>
+</dd>
+</dl>
+</div>
+<h1 id="title">Language Tagging Test: Chinese, Japanese, and Korean</h1>
+<section id="section-abstract">
+      <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
+<p id="section-abstract-1">This document exercises the xml:lang attribute with Simplified
+      Chinese, Traditional Chinese, Japanese, and Korean text.  It is a
+      test input for xml2rfc and is not intended for publication.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-2" lang="zh-Hans">本文档用于测试语言标记。<a href="#section-abstract-2" class="pilcrow">¶</a></p>
+<p id="section-abstract-3" lang="zh-Hant">本文件用於測試語言標記。<a href="#section-abstract-3" class="pilcrow">¶</a></p>
+<p id="section-abstract-4" lang="ja">この文書は言語タグのテスト用です。<a href="#section-abstract-4" class="pilcrow">¶</a></p>
+<p id="section-abstract-5" lang="ko">이 문서는 언어 태그를 시험하기 위한 것입니다.<a href="#section-abstract-5" class="pilcrow">¶</a></p>
+</section>
+<div id="status-of-memo">
+<section id="section-boilerplate.1">
+        <h2 id="name-status-of-this-memo">
+<a href="#name-status-of-this-memo" class="section-name selfRef">Status of This Memo</a>
+        </h2>
+<p id="section-boilerplate.1-1">
+        This Internet-Draft is submitted in full conformance with the
+        provisions of BCP 78 and BCP 79.<a href="#section-boilerplate.1-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-2">
+        Internet-Drafts are working documents of the Internet Engineering Task
+        Force (IETF). Note that other groups may also distribute working
+        documents as Internet-Drafts. The list of current Internet-Drafts is
+        at <span><a href="https://datatracker.ietf.org/drafts/current/">https://datatracker.ietf.org/drafts/current/</a></span>.<a href="#section-boilerplate.1-2" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-3">
+        Internet-Drafts are draft documents valid for a maximum of six months
+        and may be updated, replaced, or obsoleted by other documents at any
+        time. It is inappropriate to use Internet-Drafts as reference
+        material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-4">
+        This Internet-Draft will expire on June 15, 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="copyright">
+<section id="section-boilerplate.2">
+        <h2 id="name-copyright-notice">
+<a href="#name-copyright-notice" class="section-name selfRef">Copyright Notice</a>
+        </h2>
+<p id="section-boilerplate.2-1">
+            Copyright (c) 2026 IETF Trust and the persons identified as the
+            document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.2-2">
+            This document is subject to BCP 78 and the IETF Trust's Legal
+            Provisions Relating to IETF Documents
+            (<span><a href="https://trustee.ietf.org/license-info">https://trustee.ietf.org/license-info</a></span>) in effect on the date of
+            publication of this document. Please review these documents
+            carefully, as they describe your rights and restrictions with
+            respect to this document.<a href="#section-boilerplate.2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="toc">
+<section id="section-toc.1">
+        <a href="#" onclick="scroll(0,0)" class="toplink">▲</a><h2 id="name-table-of-contents">
+<a href="#name-table-of-contents" class="section-name selfRef">Table of Contents</a>
+        </h2>
+<nav class="toc"><ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1">
+            <p id="section-toc.1-1.1.1" class="keepWithNext"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
+            <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-unified-han-characters" class="internal xref">Unified Han Characters</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
+            <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-repeated-text-runs" class="internal xref">Repeated Text Runs</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1">
+                <p id="section-toc.1-1.3.2.1.1" class="keepWithNext"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-paragraphs" class="internal xref">Paragraphs</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2">
+                <p id="section-toc.1-1.3.2.2.1"><a href="#section-3.2" class="auto internal xref">3.2</a>.  <a href="#name-list-items" class="internal xref">List Items</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.3">
+                <p id="section-toc.1-1.3.2.3.1"><a href="#section-3.3" class="auto internal xref">3.3</a>.  <a href="#name-definitions" class="internal xref">Definitions</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.4">
+                <p id="section-toc.1-1.3.2.4.1"><a href="#section-3.4" class="auto internal xref">3.4</a>.  <a href="#name-quotations" class="internal xref">Quotations</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.5">
+                <p id="section-toc.1-1.3.2.5.1"><a href="#section-3.5" class="auto internal xref">3.5</a>.  <a href="#name-inline" class="internal xref">Inline</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.6">
+                <p id="section-toc.1-1.3.2.6.1"><a href="#section-3.6" class="auto internal xref">3.6</a>.  <a href="#name-table-rows" class="internal xref">Table Rows</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
+            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-block-elements" class="internal xref">Block Elements</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.1">
+                <p id="section-toc.1-1.4.2.1.1"><a href="#section-4.1" class="auto internal xref">4.1</a>.  <a href="#name-paragraphs-2" class="internal xref">Paragraphs</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.2">
+                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-lists" class="internal xref">Lists</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3">
+                <p id="section-toc.1-1.4.2.3.1"><a href="#section-4.3" class="auto internal xref">4.3</a>.  <a href="#name-quotations-and-asides" class="internal xref">Quotations and Asides</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.4">
+                <p id="section-toc.1-1.4.2.4.1"><a href="#section-4.4" class="auto internal xref">4.4</a>.  <a href="#name-figures" class="internal xref">Figures</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-inline-elements" class="internal xref">Inline Elements</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
+            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-section-names" class="internal xref">Section Names</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1">
+                <p id="section-toc.1-1.6.2.1.1"><a href="#section-6.1" class="auto internal xref">6.1</a>.  <a href="#name--3" class="internal xref" lang="zh-Hans">简体中文的章节</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2">
+                <p id="section-toc.1-1.6.2.2.1"><a href="#section-6.2" class="auto internal xref">6.2</a>.  <a href="#name--4" class="internal xref" lang="zh-Hant">繁體中文的章節</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3">
+                <p id="section-toc.1-1.6.2.3.1"><a href="#section-6.3" class="auto internal xref">6.3</a>.  <a href="#name--5" class="internal xref" lang="ja">日本語の節</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.4">
+                <p id="section-toc.1-1.6.2.4.1"><a href="#section-6.4" class="auto internal xref">6.4</a>.  <a href="#name--6" class="internal xref" lang="ko">한국어 절</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-contacts" class="internal xref">Contacts</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
+            <p id="section-toc.1-1.10.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+</li>
+        </ul>
+</nav>
+</section>
+</div>
+<div id="intro">
+<section id="section-1">
+      <h2 id="name-introduction">
+<a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
+      </h2>
+<p id="section-1-1">Unicode assigns a single code point to many Han characters that
+      are written differently in different regions.  Plain text cannot
+      say which form is wanted; the language of the surrounding content
+      decides.  In HTML that information is carried by the lang
+      attribute, which xml2rfc derives from xml:lang in the source.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">Each section below repeats the same content in four languages:<a href="#section-1-2" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-1-3">
+        <dt id="section-1-3.1">zh-Hans</dt>
+        <dd style="margin-left: 1.5em" id="section-1-3.2" lang="zh-Hans">简体中文<a href="#section-1-3.2" class="pilcrow">¶</a>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-1-3.3">zh-Hant</dt>
+        <dd style="margin-left: 1.5em" id="section-1-3.4" lang="zh-Hant">繁體中文<a href="#section-1-3.4" class="pilcrow">¶</a>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-1-3.5">ja</dt>
+        <dd style="margin-left: 1.5em" id="section-1-3.6" lang="ja">日本語<a href="#section-1-3.6" class="pilcrow">¶</a>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-1-3.7">ko</dt>
+        <dd style="margin-left: 1.5em" id="section-1-3.8" lang="ko">한국어<a href="#section-1-3.8" class="pilcrow">¶</a>
+</dd>
+      <dd class="break"></dd>
+</dl>
+</section>
+</div>
+<div id="unified">
+<section id="section-2">
+      <h2 id="name-unified-han-characters">
+<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-unified-han-characters" class="section-name selfRef">Unified Han Characters</a>
+      </h2>
+<p id="section-2-1">Every row of <a href="#unified-table" class="auto internal xref">Table 1</a> holds one code point
+      four times.  Only the language tag differs between the cells, so
+      any visible difference comes from language-specific glyph
+      selection.<a href="#section-2-1" class="pilcrow">¶</a></p>
+<span id="name-the-same-code-points-in-fou"></span><div id="unified-table">
+<table class="center" id="table-1">
+        <caption>
+<a href="#table-1" class="selfRef">Table 1</a>:
+<a href="#name-the-same-code-points-in-fou" class="selfRef">The Same Code Points in Four Languages</a>
+        </caption>
+<thead>
+          <tr>
+            <th class="text-left" rowspan="1" colspan="1">Code Point</th>
+            <th class="text-left" rowspan="1" colspan="1">zh-Hans</th>
+            <th class="text-left" rowspan="1" colspan="1">zh-Hant</th>
+            <th class="text-left" rowspan="1" colspan="1">ja</th>
+            <th class="text-left" rowspan="1" colspan="1">ko</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">U+76F4</td>
+            <td class="text-left" lang="zh-Hans" rowspan="1" colspan="1">直</td>
+            <td class="text-left" lang="zh-Hant" rowspan="1" colspan="1">直</td>
+            <td class="text-left" lang="ja" rowspan="1" colspan="1">直</td>
+            <td class="text-left" lang="ko" rowspan="1" colspan="1">直</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">U+9AA8</td>
+            <td class="text-left" lang="zh-Hans" rowspan="1" colspan="1">骨</td>
+            <td class="text-left" lang="zh-Hant" rowspan="1" colspan="1">骨</td>
+            <td class="text-left" lang="ja" rowspan="1" colspan="1">骨</td>
+            <td class="text-left" lang="ko" rowspan="1" colspan="1">骨</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">U+5203</td>
+            <td class="text-left" lang="zh-Hans" rowspan="1" colspan="1">刃</td>
+            <td class="text-left" lang="zh-Hant" rowspan="1" colspan="1">刃</td>
+            <td class="text-left" lang="ja" rowspan="1" colspan="1">刃</td>
+            <td class="text-left" lang="ko" rowspan="1" colspan="1">刃</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">U+4EE4</td>
+            <td class="text-left" lang="zh-Hans" rowspan="1" colspan="1">令</td>
+            <td class="text-left" lang="zh-Hant" rowspan="1" colspan="1">令</td>
+            <td class="text-left" lang="ja" rowspan="1" colspan="1">令</td>
+            <td class="text-left" lang="ko" rowspan="1" colspan="1">令</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">U+8FD4</td>
+            <td class="text-left" lang="zh-Hans" rowspan="1" colspan="1">返</td>
+            <td class="text-left" lang="zh-Hant" rowspan="1" colspan="1">返</td>
+            <td class="text-left" lang="ja" rowspan="1" colspan="1">返</td>
+            <td class="text-left" lang="ko" rowspan="1" colspan="1">返</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">U+6B21</td>
+            <td class="text-left" lang="zh-Hans" rowspan="1" colspan="1">次</td>
+            <td class="text-left" lang="zh-Hant" rowspan="1" colspan="1">次</td>
+            <td class="text-left" lang="ja" rowspan="1" colspan="1">次</td>
+            <td class="text-left" lang="ko" rowspan="1" colspan="1">次</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">U+9038</td>
+            <td class="text-left" lang="zh-Hans" rowspan="1" colspan="1">逸</td>
+            <td class="text-left" lang="zh-Hant" rowspan="1" colspan="1">逸</td>
+            <td class="text-left" lang="ja" rowspan="1" colspan="1">逸</td>
+            <td class="text-left" lang="ko" rowspan="1" colspan="1">逸</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">First four</td>
+            <td class="text-left" lang="zh-Hans" rowspan="1" colspan="1">直骨刃令</td>
+            <td class="text-left" lang="zh-Hant" rowspan="1" colspan="1">直骨刃令</td>
+            <td class="text-left" lang="ja" rowspan="1" colspan="1">直骨刃令</td>
+            <td class="text-left" lang="ko" rowspan="1" colspan="1">直骨刃令</td>
+          </tr>
+        </tfoot>
+      </table>
+</div>
+</section>
+</div>
+<div id="runs">
+<section id="section-3">
+      <h2 id="name-repeated-text-runs">
+<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-repeated-text-runs" class="section-name selfRef">Repeated Text Runs</a>
+      </h2>
+<p id="section-3-1">The elements in this section all hold the same run of text,
+      the characters of <a href="#unified-table" class="auto internal xref">Table 1</a> separated by
+      spaces.  Within each group only the language tag differs.<a href="#section-3-1" class="pilcrow">¶</a></p>
+<div id="runs-paragraphs">
+<section id="section-3.1">
+        <h3 id="name-paragraphs">
+<a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-paragraphs" class="section-name selfRef">Paragraphs</a>
+        </h3>
+<p id="section-3.1-1" lang="zh-Hans">直 骨 刃 令 返 次 逸<a href="#section-3.1-1" class="pilcrow">¶</a></p>
+<p id="section-3.1-2" lang="zh-Hant">直 骨 刃 令 返 次 逸<a href="#section-3.1-2" class="pilcrow">¶</a></p>
+<p id="section-3.1-3" lang="ja">直 骨 刃 令 返 次 逸<a href="#section-3.1-3" class="pilcrow">¶</a></p>
+<p id="section-3.1-4" lang="ko">直 骨 刃 令 返 次 逸<a href="#section-3.1-4" class="pilcrow">¶</a></p>
+<p id="section-3.1-5">For comparison, the same run with no language tag of its own,
+        which inherits the document language:<a href="#section-3.1-5" class="pilcrow">¶</a></p>
+<p id="section-3.1-6">直 骨 刃 令 返 次 逸<a href="#section-3.1-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="runs-lists">
+<section id="section-3.2">
+        <h3 id="name-list-items">
+<a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-list-items" class="section-name selfRef">List Items</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="section-3.2-1.1" lang="zh-Hans">直 骨 刃 令 返 次 逸<a href="#section-3.2-1.1" class="pilcrow">¶</a>
+</li>
+          <li class="normal" id="section-3.2-1.2" lang="zh-Hant">直 骨 刃 令 返 次 逸<a href="#section-3.2-1.2" class="pilcrow">¶</a>
+</li>
+          <li class="normal" id="section-3.2-1.3" lang="ja">直 骨 刃 令 返 次 逸<a href="#section-3.2-1.3" class="pilcrow">¶</a>
+</li>
+          <li class="normal" id="section-3.2-1.4" lang="ko">直 骨 刃 令 返 次 逸<a href="#section-3.2-1.4" class="pilcrow">¶</a>
+</li>
+        </ul>
+<ol start="1" type="1" class="normal type-1" id="section-3.2-2">
+          <li id="section-3.2-2.1" lang="zh-Hans">直 骨 刃 令 返 次 逸<a href="#section-3.2-2.1" class="pilcrow">¶</a>
+</li>
+          <li id="section-3.2-2.2" lang="zh-Hant">直 骨 刃 令 返 次 逸<a href="#section-3.2-2.2" class="pilcrow">¶</a>
+</li>
+          <li id="section-3.2-2.3" lang="ja">直 骨 刃 令 返 次 逸<a href="#section-3.2-2.3" class="pilcrow">¶</a>
+</li>
+          <li id="section-3.2-2.4" lang="ko">直 骨 刃 令 返 次 逸<a href="#section-3.2-2.4" class="pilcrow">¶</a>
+</li>
+        </ol>
+</section>
+</div>
+<div id="runs-definitions">
+<section id="section-3.3">
+        <h3 id="name-definitions">
+<a href="#section-3.3" class="section-number selfRef">3.3. </a><a href="#name-definitions" class="section-name selfRef">Definitions</a>
+        </h3>
+<span class="break"></span><dl class="dlParallel" id="section-3.3-1">
+          <dt id="section-3.3-1.1">zh-Hans</dt>
+          <dd style="margin-left: 1.5em" id="section-3.3-1.2" lang="zh-Hans">直 骨 刃 令 返 次 逸<a href="#section-3.3-1.2" class="pilcrow">¶</a>
+</dd>
+          <dd class="break"></dd>
+<dt id="section-3.3-1.3">zh-Hant</dt>
+          <dd style="margin-left: 1.5em" id="section-3.3-1.4" lang="zh-Hant">直 骨 刃 令 返 次 逸<a href="#section-3.3-1.4" class="pilcrow">¶</a>
+</dd>
+          <dd class="break"></dd>
+<dt id="section-3.3-1.5">ja</dt>
+          <dd style="margin-left: 1.5em" id="section-3.3-1.6" lang="ja">直 骨 刃 令 返 次 逸<a href="#section-3.3-1.6" class="pilcrow">¶</a>
+</dd>
+          <dd class="break"></dd>
+<dt id="section-3.3-1.7">ko</dt>
+          <dd style="margin-left: 1.5em" id="section-3.3-1.8" lang="ko">直 骨 刃 令 返 次 逸<a href="#section-3.3-1.8" class="pilcrow">¶</a>
+</dd>
+        <dd class="break"></dd>
+</dl>
+</section>
+</div>
+<div id="runs-quotes">
+<section id="section-3.4">
+        <h3 id="name-quotations">
+<a href="#section-3.4" class="section-number selfRef">3.4. </a><a href="#name-quotations" class="section-name selfRef">Quotations</a>
+        </h3>
+<blockquote id="section-3.4-1" lang="zh-Hans">直 骨 刃 令 返 次 逸<a href="#section-3.4-1" class="pilcrow">¶</a>
+</blockquote>
+<blockquote id="section-3.4-2" lang="zh-Hant">直 骨 刃 令 返 次 逸<a href="#section-3.4-2" class="pilcrow">¶</a>
+</blockquote>
+<blockquote id="section-3.4-3" lang="ja">直 骨 刃 令 返 次 逸<a href="#section-3.4-3" class="pilcrow">¶</a>
+</blockquote>
+<blockquote id="section-3.4-4" lang="ko">直 骨 刃 令 返 次 逸<a href="#section-3.4-4" class="pilcrow">¶</a>
+</blockquote>
+</section>
+</div>
+<div id="runs-inline">
+<section id="section-3.5">
+        <h3 id="name-inline">
+<a href="#section-3.5" class="section-number selfRef">3.5. </a><a href="#name-inline" class="section-name selfRef">Inline</a>
+        </h3>
+<p id="section-3.5-1">Emphasis:
+        <em lang="zh-Hans">直 骨 刃 令 返 次 逸</em> (zh-Hans),
+        <em lang="zh-Hant">直 骨 刃 令 返 次 逸</em> (zh-Hant),
+        <em lang="ja">直 骨 刃 令 返 次 逸</em> (ja),
+        <em lang="ko">直 骨 刃 令 返 次 逸</em> (ko).<a href="#section-3.5-1" class="pilcrow">¶</a></p>
+<p id="section-3.5-2">Strong:
+        <strong lang="zh-Hans">直 骨 刃 令 返 次 逸</strong> (zh-Hans),
+        <strong lang="zh-Hant">直 骨 刃 令 返 次 逸</strong> (zh-Hant),
+        <strong lang="ja">直 骨 刃 令 返 次 逸</strong> (ja),
+        <strong lang="ko">直 骨 刃 令 返 次 逸</strong> (ko).<a href="#section-3.5-2" class="pilcrow">¶</a></p>
+<p id="section-3.5-3">Fixed width:
+        <code lang="zh-Hans">直 骨 刃 令 返 次 逸</code> (zh-Hans),
+        <code lang="zh-Hant">直 骨 刃 令 返 次 逸</code> (zh-Hant),
+        <code lang="ja">直 骨 刃 令 返 次 逸</code> (ja),
+        <code lang="ko">直 骨 刃 令 返 次 逸</code> (ko).<a href="#section-3.5-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="runs-table">
+<section id="section-3.6">
+        <h3 id="name-table-rows">
+<a href="#section-3.6" class="section-number selfRef">3.6. </a><a href="#name-table-rows" class="section-name selfRef">Table Rows</a>
+        </h3>
+<span id="name-one-language-per-row"></span><div id="runs-by-row">
+<table class="center" id="table-2">
+          <caption>
+<a href="#table-2" class="selfRef">Table 2</a>:
+<a href="#name-one-language-per-row" class="selfRef">One Language per Row</a>
+          </caption>
+<thead>
+            <tr>
+              <th class="text-left" rowspan="1" colspan="1">Language</th>
+              <th class="text-left" rowspan="1" colspan="1">Text</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr lang="zh-Hans">
+              <td class="text-left" lang="en" rowspan="1" colspan="1">zh-Hans</td>
+              <td class="text-left" rowspan="1" colspan="1">直 骨 刃 令 返 次 逸</td>
+            </tr>
+            <tr lang="zh-Hant">
+              <td class="text-left" lang="en" rowspan="1" colspan="1">zh-Hant</td>
+              <td class="text-left" rowspan="1" colspan="1">直 骨 刃 令 返 次 逸</td>
+            </tr>
+            <tr lang="ja">
+              <td class="text-left" lang="en" rowspan="1" colspan="1">ja</td>
+              <td class="text-left" rowspan="1" colspan="1">直 骨 刃 令 返 次 逸</td>
+            </tr>
+            <tr lang="ko">
+              <td class="text-left" lang="en" rowspan="1" colspan="1">ko</td>
+              <td class="text-left" rowspan="1" colspan="1">直 骨 刃 令 返 次 逸</td>
+            </tr>
+          </tbody>
+        </table>
+</div>
+</section>
+</div>
+</section>
+</div>
+<div id="blocks">
+<section id="section-4">
+      <h2 id="name-block-elements">
+<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-block-elements" class="section-name selfRef">Block Elements</a>
+      </h2>
+<div id="paragraphs">
+<section id="section-4.1">
+        <h3 id="name-paragraphs-2">
+<a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-paragraphs-2" class="section-name selfRef">Paragraphs</a>
+        </h3>
+<p id="section-4.1-1" lang="zh-Hans">互联网工程任务组负责制定互联网标准。<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+<p id="section-4.1-2" lang="zh-Hant">網際網路工程任務組負責制定網際網路標準。<a href="#section-4.1-2" class="pilcrow">¶</a></p>
+<p id="section-4.1-3" lang="ja">インターネット技術特別調査委員会はインターネット標準を策定する。<a href="#section-4.1-3" class="pilcrow">¶</a></p>
+<p id="section-4.1-4" lang="ko">국제 인터넷 표준화 기구는 인터넷 표준을 제정한다.<a href="#section-4.1-4" class="pilcrow">¶</a></p>
+<p id="section-4.1-5">A paragraph with no xml:lang of its own inherits the document
+        language, here English.<a href="#section-4.1-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="lists">
+<section id="section-4.2">
+        <h3 id="name-lists">
+<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-lists" class="section-name selfRef">Lists</a>
+        </h3>
+<p id="section-4.2-1">Language on individual list items:<a href="#section-4.2-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-4.2-2.1" lang="zh-Hans">直接返回骨干网络<a href="#section-4.2-2.1" class="pilcrow">¶</a>
+</li>
+          <li class="normal" id="section-4.2-2.2" lang="zh-Hant">直接返回骨幹網路<a href="#section-4.2-2.2" class="pilcrow">¶</a>
+</li>
+          <li class="normal" id="section-4.2-2.3" lang="ja">直接、基幹ネットワークに返す<a href="#section-4.2-2.3" class="pilcrow">¶</a>
+</li>
+          <li class="normal" id="section-4.2-2.4" lang="ko">기간망으로 직접 반환<a href="#section-4.2-2.4" class="pilcrow">¶</a>
+</li>
+        </ul>
+<p id="section-4.2-3">Language on a whole list:<a href="#section-4.2-3" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-4.2-4" lang="ja">
+          <li id="section-4.2-4.1">一番目<a href="#section-4.2-4.1" class="pilcrow">¶</a>
+</li>
+          <li id="section-4.2-4.2">二番目<a href="#section-4.2-4.2" class="pilcrow">¶</a>
+</li>
+          <li id="section-4.2-4.3">三番目<a href="#section-4.2-4.3" class="pilcrow">¶</a>
+</li>
+        </ol>
+<p id="section-4.2-5">Language on terms and definitions separately:<a href="#section-4.2-5" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-4.2-6">
+          <dt id="section-4.2-6.1" lang="zh-Hans">协议</dt>
+          <dd style="margin-left: 1.5em" id="section-4.2-6.2" lang="zh-Hant">協定<a href="#section-4.2-6.2" class="pilcrow">¶</a>
+</dd>
+          <dd class="break"></dd>
+<dt id="section-4.2-6.3" lang="ja">プロトコル</dt>
+          <dd style="margin-left: 1.5em" id="section-4.2-6.4" lang="ko">프로토콜<a href="#section-4.2-6.4" class="pilcrow">¶</a>
+</dd>
+        <dd class="break"></dd>
+</dl>
+</section>
+</div>
+<div id="quotes">
+<section id="section-4.3">
+        <h3 id="name-quotations-and-asides">
+<a href="#section-4.3" class="section-number selfRef">4.3. </a><a href="#name-quotations-and-asides" class="section-name selfRef">Quotations and Asides</a>
+        </h3>
+<blockquote id="section-4.3-1" lang="zh-Hant">千里之行，始於足下。<a href="#section-4.3-1" class="pilcrow">¶</a>
+</blockquote>
+<blockquote id="section-4.3-2" lang="zh-Hans">千里之行，始于足下。<a href="#section-4.3-2" class="pilcrow">¶</a>
+</blockquote>
+<blockquote id="section-4.3-3" lang="ja">千里の道も一歩から。<a href="#section-4.3-3" class="pilcrow">¶</a>
+</blockquote>
+<blockquote id="section-4.3-4" lang="ko">천 리 길도 한 걸음부터.<a href="#section-4.3-4" class="pilcrow">¶</a>
+</blockquote>
+<aside id="section-4.3-5" lang="ja">
+          <p id="section-4.3-5.1">補足：この段落は日本語です。<a href="#section-4.3-5.1" class="pilcrow">¶</a></p>
+</aside>
+</section>
+</div>
+<div id="figures">
+<section id="section-4.4">
+        <h3 id="name-figures">
+<a href="#section-4.4" class="section-number selfRef">4.4. </a><a href="#name-figures" class="section-name selfRef">Figures</a>
+        </h3>
+<span id="name-"></span><div id="fig-ja">
+<figure id="figure-1" lang="ja">
+          <div class="alignLeft art-ascii-art art-text artwork" id="section-4.4-1.1">
+<pre>
++--------+        +--------+
+| 送信側 | -----&gt; | 受信側 |
++--------+        +--------+
+</pre>
+</div>
+<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
+<a href="#name-" class="selfRef">直接接続の例</a>
+          </figcaption></figure>
+</div>
+<span id="name--2"></span><div id="fig-ko">
+<figure id="figure-2">
+          <div class="alignLeft art-ascii-art art-text artwork" id="section-4.4-2.1" lang="ko">
+<pre>
++--------+        +--------+
+| 송신자 | -----&gt; | 수신자 |
++--------+        +--------+
+</pre>
+</div>
+<figcaption><a href="#figure-2" class="selfRef">Figure 2</a>:
+<a href="#name--2" class="selfRef" lang="ko">직접 연결의 예</a>
+          </figcaption></figure>
+</div>
+</section>
+</div>
+</section>
+</div>
+<div id="inline">
+<section id="section-5">
+      <h2 id="name-inline-elements">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-inline-elements" class="section-name selfRef">Inline Elements</a>
+      </h2>
+<p id="section-5-1">An English sentence can mix languages inline:
+      <em lang="zh-Hans">直接</em> (Simplified Chinese),
+      <em lang="zh-Hant">直接</em> (Traditional Chinese),
+      <strong lang="ja">直接</strong> (Japanese), and
+      <code lang="ko">直接</code> (Korean, in Hanja).<a href="#section-5-1" class="pilcrow">¶</a></p>
+<p id="section-5-2" lang="ja">日本語の段落の中に<em lang="zh-Hans">简体中文</em>、
+      <em lang="zh-Hant">繁體中文</em>、<em lang="ko">한국어</em>を
+      入れ子にすることもできる。<a href="#section-5-2" class="pilcrow">¶</a></p>
+<p id="section-5-3">Links can be tagged too:
+      <a href="https://www.example.com/zh-hans" lang="zh-Hans">示例网站</a>,
+      <a href="https://www.example.com/zh-hant" lang="zh-Hant">範例網站</a>,
+      <a href="https://www.example.com/ja" lang="ja">サンプルサイト</a>,
+      <a href="https://www.example.com/ko" lang="ko">예시 사이트</a>.<a href="#section-5-3" class="pilcrow">¶</a></p>
+<p id="section-5-4">So can cross-references with their own text:
+      <span><a href="#names-ja" class="internal xref" lang="ja">日本語の節</a> (<a href="#names-ja" class="auto internal xref">Section 6.3</a>)</span> and
+      <span><a href="#names-ko" class="internal xref" lang="ko">한국어 절</a> (<a href="#names-ko" class="auto internal xref">Section 6.4</a>)</span>.
+      References: <span>[<a href="#GB18030" class="cite xref">GB18030</a>]</span>, <span>[<a href="#CNS11643" class="cite xref">CNS11643</a>]</span>,
+      <span>[<a href="#JISX0213" class="cite xref">JISX0213</a>]</span>, <span>[<a href="#KSX1001" class="cite xref">KSX1001</a>]</span>.<a href="#section-5-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="names">
+<section id="section-6">
+      <h2 id="name-section-names">
+<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-section-names" class="section-name selfRef">Section Names</a>
+      </h2>
+<p id="section-6-1">The sections below have names in each language, which also
+      appear in the table of contents.<a href="#section-6-1" class="pilcrow">¶</a></p>
+<div id="names-zh-hans">
+<section id="section-6.1">
+        <h3 id="name--3">
+<a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name--3" class="section-name selfRef" lang="zh-Hans">简体中文的章节</a>
+        </h3>
+<p id="section-6.1-1" lang="zh-Hans">本节的标题和正文都是简体中文。<a href="#section-6.1-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="names-zh-hant">
+<section id="section-6.2">
+        <h3 id="name--4">
+<a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name--4" class="section-name selfRef" lang="zh-Hant">繁體中文的章節</a>
+        </h3>
+<p id="section-6.2-1" lang="zh-Hant">本節的標題和內文都是繁體中文。<a href="#section-6.2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="names-ja">
+<section id="section-6.3">
+        <h3 id="name--5">
+<a href="#section-6.3" class="section-number selfRef">6.3. </a><a href="#name--5" class="section-name selfRef" lang="ja">日本語の節</a>
+        </h3>
+<p id="section-6.3-1" lang="ja">この節は見出しも本文も日本語です。<a href="#section-6.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="names-ko">
+<section id="section-6.4" lang="ko">
+        <h3 id="name--6">
+<a href="#section-6.4" class="section-number selfRef">6.4. </a><a href="#name--6" class="section-name selfRef">한국어 절</a>
+        </h3>
+<p id="section-6.4-1">이 절은 절 전체에 언어 태그가 지정되어 있습니다.<a href="#section-6.4-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="contacts">
+<section id="section-7">
+      <h2 id="name-contacts">
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-contacts" class="section-name selfRef">Contacts</a>
+      </h2>
+<p id="section-7-1">Inline contacts:
+      <span class="contact-name"><span class="non-ascii" lang="zh-Hans">李华</span> (<span class="ascii">Li Hua</span>)</span>,
+      <span class="contact-name"><span class="non-ascii" lang="zh-Hant">林志明</span> (<span class="ascii">Lin Chih-Ming</span>)</span>,
+      <span class="contact-name"><span class="non-ascii" lang="ja">鈴木 花子</span> (<span class="ascii">Hanako Suzuki</span>)</span>, and
+      <span class="contact-name"><span class="non-ascii" lang="ko">박서연</span> (<span class="ascii">Park Seo-yeon</span>)</span>.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-7-2">Contacts given in full:<a href="#section-7-2" class="pilcrow">¶</a></p>
+<address class="vcard">
+        <div class="ascii">
+<div dir="auto" class="left"><span class="fn nameRole">Li Hua</span></div>
+<div dir="auto" class="left"><span class="org">Example University</span></div>
+<div dir="auto" class="left"><span class="street-address">800 Dongchuan Road, Minhang District</span></div>
+<div dir="auto" class="left"><span class="locality">Shanghai</span></div>
+<div dir="auto" class="left"><span class="postal-code">200240</span></div>
+<div dir="auto" class="left"><span class="country-name">China</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:li@example.cn" class="email">li@example.cn</a>
+</div>
+</div>
+<div class="alternative-contact">Additional contact information:</div>
+<div class="non-ascii" lang="zh-Hans">
+<div dir="auto" class="left"><span class="fn nameRole">李华</span></div>
+<div dir="auto" class="left"><span class="country-name">China</span></div>
+<div dir="auto" class="left"><span class="postal-code">200240</span></div>
+<div dir="auto" class="left">
+<span class="locality">上海市</span> </div>
+<div dir="auto" class="left"><span class="street-address">闵行区东川路800号</span></div>
+<div dir="auto" class="left"><span class="org" lang="zh-Hans">示例大学</span></div>
+</div>
+</address>
+<address class="vcard">
+        <div class="ascii">
+<div dir="auto" class="left"><span class="fn nameRole">Lin Chih-Ming</span></div>
+<div dir="auto" class="left"><span class="org">Example University</span></div>
+<div dir="auto" class="left"><span class="street-address">臺中市西屯區臺灣大道三段99號</span></div>
+<div dir="auto" class="left"><span class="country-name">Taiwan</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:lin@example.tw" lang="zh-Hant" class="email">lin@example.tw</a>
+</div>
+</div>
+<div class="alternative-contact">Additional contact information:</div>
+<div class="non-ascii">
+<div dir="auto" class="left"><span class="fn nameRole">林志明</span></div>
+<div dir="auto" class="left"><span class="country-name">Taiwan</span></div>
+<div dir="auto" class="left"><span class="street-address" lang="zh-Hant">臺中市西屯區臺灣大道三段99號</span></div>
+<div dir="auto" class="left"><span class="org" lang="zh-Hant">範例大學</span></div>
+</div>
+</address>
+<address class="vcard">
+        <div class="ascii">
+<div dir="auto" class="left"><span class="fn nameRole">Hanako Suzuki</span></div>
+<div dir="auto" class="left"><span class="org">Example University</span></div>
+<div dir="auto" class="left">
+<span class="street-address">4-1-1 Nakanoshima, Kita-ku</span>, <span class="region">Osaka</span>
+</div>
+<div dir="auto" class="left"><span class="postal-code">530-0005</span></div>
+<div dir="auto" class="left"><span class="country-name">Japan</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:suzuki@example.jp" class="email">suzuki@example.jp</a>
+</div>
+</div>
+<div class="alternative-contact">Additional contact information:</div>
+<div class="non-ascii" lang="ja">
+<div dir="auto" class="left"><span class="fn nameRole">鈴木 花子</span></div>
+<div dir="auto" class="left"><span class="country-name">Japan</span></div>
+<div dir="auto" class="left">〒<span class="postal-code">530-0005</span>
+</div>
+<div dir="auto" class="left"><span class="region" lang="ja">大阪府</span></div>
+<div dir="auto" class="left"><span class="street-address" lang="ja">北区中之島4-1-1</span></div>
+<div dir="auto" class="left"><span class="org" lang="ja">サンプル大学</span></div>
+</div>
+</address>
+<address class="vcard">
+        <div class="ascii">
+<div dir="auto" class="left"><span class="fn nameRole">Park Seo-yeon</span></div>
+<div dir="auto" class="left"><span class="org">Example University</span></div>
+<div dir="auto" class="left"><span class="street-address">55 Centum jungang-ro, Haeundae-gu</span></div>
+<div dir="auto" class="left"><span class="locality">Busan</span></div>
+<div dir="auto" class="left"><span class="postal-code">48058</span></div>
+<div dir="auto" class="left"><span class="country-name">South Korea</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:park@example.kr" class="email">park@example.kr</a>
+</div>
+</div>
+<div class="alternative-contact">Additional contact information:</div>
+<div class="non-ascii" lang="ko">
+<div dir="auto" class="left"><span class="fn nameRole">박서연</span></div>
+<div dir="auto" class="left"><span class="country-name">South Korea</span></div>
+<div dir="auto" class="left">
+<span class="locality">부산광역시</span> </div>
+<div dir="auto" class="left"><span class="street-address">해운대구 센텀중앙로 55</span></div>
+<div dir="auto" class="left"><span class="org" lang="ko">예시대학교</span></div>
+<div dir="auto" class="left"><span class="postal-code">48058</span></div>
+</div>
+</address>
+</section>
+</div>
+<div id="security">
+<section id="section-8">
+      <h2 id="name-security-considerations">
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+      </h2>
+<p id="section-8-1">This document is a test input and raises no security issues.<a href="#section-8-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<section id="section-9">
+      <h2 id="name-informative-references">
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+      </h2>
+<dl class="references">
+<dt id="GB18030">[GB18030]</dt>
+      <dd>
+<span class="refAuthor"><span class="non-ascii" lang="zh-Hans">国家标准化管理委员会</span> (<span class="ascii">Standardization Administration of China</span>)</span>, <span class="refTitle" lang="zh-Hans"><span class="non-ascii">"信息技术 中文编码字符集"</span> (<span class="ascii">"Information technology - Chinese coded character set"</span>)</span>, <span class="refContent">GB 18030-2022</span>, <time datetime="2022" class="refDate">2022</time>. </dd>
+<dd class="break"></dd>
+<dt id="CNS11643">[CNS11643]</dt>
+      <dd>
+<span class="refAuthor"><span class="non-ascii" lang="zh-Hant">經濟部標準檢驗局</span> (<span class="ascii">Bureau of Standards, Metrology and Inspection</span>)</span>, <span class="refTitle" lang="zh-Hant"><span class="non-ascii">"中文標準交換碼"</span> (<span class="ascii">"Chinese Standard Interchange Code"</span>)</span>, <span class="refContent">CNS 11643</span>, <time datetime="2007" class="refDate">2007</time>. </dd>
+<dd class="break"></dd>
+<dt id="JISX0213">[JISX0213]</dt>
+      <dd>
+<span class="refAuthor"><span class="non-ascii" lang="ja">山田, 一郎</span> (<span class="ascii">Yamada, I.</span>)</span>, <span class="refTitle" lang="ja"><span class="non-ascii">"7ビット及び8ビットの2バイト情報交換用符号化拡張漢字集合"</span> (<span class="ascii">"7-bit and 8-bit double byte coded extended KANJI sets for information interchange"</span>)</span>, <span class="refContent">JIS X 0213:2004</span>, <time datetime="2004" class="refDate">2004</time>. <span class="annotation" lang="ja">日本産業規格。</span>
+      </dd>
+<dd class="break"></dd>
+<dt id="KSX1001">[KSX1001]</dt>
+    <dd>
+<span class="refAuthor"><span class="non-ascii" lang="ko">국가기술표준원</span> (<span class="ascii">Korean Agency for Technology and Standards</span>)</span>, <span class="refTitle" lang="ko"><span class="non-ascii">"정보 교환용 부호계 (한글 및 한자)"</span> (<span class="ascii">"Code for Information Interchange (Hangul and Hanja)"</span>)</span>, <span class="refContent">KS X 1001:2004</span>, <time datetime="2004" class="refDate">2004</time>. </dd>
+<dd class="break"></dd>
+</dl>
+</section>
+<div id="authors-addresses">
+<section id="appendix-A">
+      <h2 id="name-authors-addresses">
+<a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
+      </h2>
+<address class="vcard">
+        <div class="ascii">
+<div dir="auto" class="left"><span class="fn nameRole">Wang Xiaoming</span></div>
+<div dir="auto" class="left"><span class="org">Example Technology Co., Ltd.</span></div>
+<div dir="auto" class="left"><span class="street-address">1 Zhongguancun Street, Haidian District</span></div>
+<div dir="auto" class="left"><span class="locality">Beijing</span></div>
+<div dir="auto" class="left"><span class="postal-code">100080</span></div>
+<div dir="auto" class="left"><span class="country-name">China</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:wang@example.cn" class="email">wang@example.cn</a>
+</div>
+</div>
+<div class="alternative-contact">Additional contact information:</div>
+<div class="non-ascii" lang="zh-Hans">
+<div dir="auto" class="left"><span class="fn nameRole">王小明</span></div>
+<div dir="auto" class="left"><span class="country-name">China</span></div>
+<div dir="auto" class="left"><span class="postal-code">100080</span></div>
+<div dir="auto" class="left">
+<span class="locality">北京市</span> </div>
+<div dir="auto" class="left"><span class="street-address">海淀区中关村大街1号</span></div>
+<div dir="auto" class="left"><span class="org" lang="zh-Hans">示例科技有限公司</span></div>
+</div>
+</address>
+<address class="vcard">
+        <div class="ascii">
+<div dir="auto" class="left"><span class="fn nameRole">Chen Yi-Chun</span></div>
+<div dir="auto" class="left"><span class="org">Example Technology Inc.</span></div>
+<div dir="auto" class="left"><span class="street-address">7 Xinyi Road Section 5, Xinyi District</span></div>
+<div dir="auto" class="left">
+<span class="locality">Taipei</span>,  <span class="postal-code">110</span>
+</div>
+<div dir="auto" class="left"><span class="country-name">Taiwan</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:chen@example.tw" class="email">chen@example.tw</a>
+</div>
+</div>
+<div class="alternative-contact">Additional contact information:</div>
+<div class="non-ascii" lang="zh-Hant">
+<div dir="auto" class="left"><span class="fn nameRole">陳怡君</span></div>
+<div dir="auto" class="left"><span class="country-name">Taiwan</span></div>
+<div dir="auto" class="left"><span class="postal-code">110</span></div>
+<div dir="auto" class="left"><span class="locality">臺北市</span></div>
+<div dir="auto" class="left"><span class="street-address">信義區信義路五段7號</span></div>
+<div dir="auto" class="left"><span class="org" lang="zh-Hant">範例科技股份有限公司</span></div>
+</div>
+</address>
+<address class="vcard">
+        <div class="ascii">
+<div dir="auto" class="left"><span class="fn nameRole">Taro Tanaka</span></div>
+<div dir="auto" class="left"><span class="org">Example Corporation</span></div>
+<div dir="auto" class="left">
+<span class="street-address">1-2-3 Marunouchi, Chiyoda-ku</span>, <span class="region">Tokyo</span>
+</div>
+<div dir="auto" class="left"><span class="postal-code">100-0005</span></div>
+<div dir="auto" class="left"><span class="country-name">Japan</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:tanaka@example.jp" class="email">tanaka@example.jp</a>
+</div>
+</div>
+<div class="alternative-contact">Additional contact information:</div>
+<div class="non-ascii" lang="ja">
+<div dir="auto" class="left"><span class="fn nameRole">田中 太郎</span></div>
+<div dir="auto" class="left"><span class="country-name">Japan</span></div>
+<div dir="auto" class="left">〒<span class="postal-code">100-0005</span>
+</div>
+<div dir="auto" class="left"><span class="region">東京都</span></div>
+<div dir="auto" class="left"><span class="street-address">千代田区丸の内1-2-3</span></div>
+<div dir="auto" class="left"><span class="org" lang="ja">株式会社サンプル</span></div>
+</div>
+</address>
+<address class="vcard">
+        <div class="ascii">
+<div dir="auto" class="left"><span class="fn nameRole">Kim Min-jun</span></div>
+<div dir="auto" class="left"><span class="org">Example Co., Ltd.</span></div>
+<div dir="auto" class="left"><span class="street-address">110 Sejong-daero, Jung-gu</span></div>
+<div dir="auto" class="left"><span class="locality">Seoul</span></div>
+<div dir="auto" class="left"><span class="postal-code">04524</span></div>
+<div dir="auto" class="left"><span class="country-name">South Korea</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:kim@example.kr" class="email">kim@example.kr</a>
+</div>
+</div>
+<div class="alternative-contact">Additional contact information:</div>
+<div class="non-ascii" lang="ko">
+<div dir="auto" class="left"><span class="fn nameRole">김민준</span></div>
+<div dir="auto" class="left"><span class="country-name">South Korea</span></div>
+<div dir="auto" class="left">
+<span class="locality">서울특별시</span> </div>
+<div dir="auto" class="left"><span class="street-address">중구 세종대로 110</span></div>
+<div dir="auto" class="left"><span class="org" lang="ko">주식회사 예시</span></div>
+<div dir="auto" class="left"><span class="postal-code">04524</span></div>
+</div>
+</address>
+</section>
+</div>
+<script>const toc = document.getElementById("toc");
+toc.querySelector("h2").addEventListener("click", e => {
+  toc.classList.toggle("active");
+});
+toc.querySelector("nav").addEventListener("click", e => {
+  toc.classList.remove("active");
+});
+</script>
+</body>
+</html>

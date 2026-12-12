@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Test document for xml:lang passthrough to HTML.
+
+  Many Han characters share one Unicode code point across Simplified
+  Chinese, Traditional Chinese, Japanese and Korean, but are drawn
+  differently in each.  A renderer can only pick the right glyphs if the
+  HTML carries a lang attribute, so this document tags the same characters
+  with zh-Hans, zh-Hant, ja and ko in as many element types as possible.
+-->
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude"
+     ipr="trust200902"
+     docName="draft-xml-lang-cjk-00"
+     category="info"
+     submissionType="independent"
+     xml:lang="en"
+     tocInclude="true"
+     version="3">
+  <front>
+    <title abbrev="xml:lang CJK Test">Language Tagging Test: Chinese, Japanese, and Korean</title>
+    <seriesInfo name="Internet-Draft" value="draft-xml-lang-cjk-00"/>
+
+    <author fullname="王小明" asciiFullname="Wang Xiaoming"
+            surname="王" asciiSurname="Wang"
+            initials="小明" asciiInitials="X."
+            xml:lang="zh-Hans">
+      <organization ascii="Example Technology Co., Ltd." xml:lang="zh-Hans">示例科技有限公司</organization>
+      <address>
+        <postal>
+          <street ascii="1 Zhongguancun Street, Haidian District">海淀区中关村大街1号</street>
+          <city ascii="Beijing">北京市</city>
+          <code>100080</code>
+          <country>China</country>
+        </postal>
+        <email>wang@example.cn</email>
+      </address>
+    </author>
+
+    <author fullname="陳怡君" asciiFullname="Chen Yi-Chun"
+            surname="陳" asciiSurname="Chen"
+            initials="怡君" asciiInitials="Y."
+            xml:lang="zh-Hant">
+      <organization ascii="Example Technology Inc." xml:lang="zh-Hant">範例科技股份有限公司</organization>
+      <address>
+        <postal>
+          <street ascii="7 Xinyi Road Section 5, Xinyi District">信義區信義路五段7號</street>
+          <city ascii="Taipei">臺北市</city>
+          <code>110</code>
+          <country>Taiwan</country>
+        </postal>
+        <email>chen@example.tw</email>
+      </address>
+    </author>
+
+    <author fullname="田中 太郎" asciiFullname="Taro Tanaka"
+            surname="田中" asciiSurname="Tanaka"
+            initials="太郎" asciiInitials="T."
+            xml:lang="ja">
+      <organization ascii="Example Corporation" xml:lang="ja">株式会社サンプル</organization>
+      <address>
+        <postal>
+          <street ascii="1-2-3 Marunouchi, Chiyoda-ku">千代田区丸の内1-2-3</street>
+          <region ascii="Tokyo">東京都</region>
+          <code>100-0005</code>
+          <country>Japan</country>
+        </postal>
+        <email>tanaka@example.jp</email>
+      </address>
+    </author>
+
+    <author fullname="김민준" asciiFullname="Kim Min-jun"
+            surname="김" asciiSurname="Kim"
+            initials="민준" asciiInitials="M."
+            xml:lang="ko">
+      <organization ascii="Example Co., Ltd." xml:lang="ko">주식회사 예시</organization>
+      <address>
+        <postal>
+          <street ascii="110 Sejong-daero, Jung-gu">중구 세종대로 110</street>
+          <city ascii="Seoul">서울특별시</city>
+          <code>04524</code>
+          <country>South Korea</country>
+        </postal>
+        <email>kim@example.kr</email>
+      </address>
+    </author>
+
+    <date year="2026" month="December" day="12"/>
+
+    <abstract>
+      <t>This document exercises the xml:lang attribute with Simplified
+      Chinese, Traditional Chinese, Japanese, and Korean text.  It is a
+      test input for xml2rfc and is not intended for publication.</t>
+      <t xml:lang="zh-Hans">本文档用于测试语言标记。</t>
+      <t xml:lang="zh-Hant">本文件用於測試語言標記。</t>
+      <t xml:lang="ja">この文書は言語タグのテスト用です。</t>
+      <t xml:lang="ko">이 문서는 언어 태그를 시험하기 위한 것입니다.</t>
+    </abstract>
+  </front>
+
+  <middle>
+    <section anchor="intro">
+      <name>Introduction</name>
+      <t>Unicode assigns a single code point to many Han characters that
+      are written differently in different regions.  Plain text cannot
+      say which form is wanted; the language of the surrounding content
+      decides.  In HTML that information is carried by the lang
+      attribute, which xml2rfc derives from xml:lang in the source.</t>
+      <t>Each section below repeats the same content in four languages:</t>
+      <dl>
+        <dt>zh-Hans</dt>
+        <dd xml:lang="zh-Hans">简体中文</dd>
+        <dt>zh-Hant</dt>
+        <dd xml:lang="zh-Hant">繁體中文</dd>
+        <dt>ja</dt>
+        <dd xml:lang="ja">日本語</dd>
+        <dt>ko</dt>
+        <dd xml:lang="ko">한국어</dd>
+      </dl>
+    </section>
+
+    <section anchor="unified">
+      <name>Unified Han Characters</name>
+      <t>Every row of <xref target="unified-table"/> holds one code point
+      four times.  Only the language tag differs between the cells, so
+      any visible difference comes from language-specific glyph
+      selection.</t>
+      <table anchor="unified-table">
+        <name>The Same Code Points in Four Languages</name>
+        <thead>
+          <tr>
+            <th>Code Point</th>
+            <th>zh-Hans</th>
+            <th>zh-Hant</th>
+            <th>ja</th>
+            <th>ko</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>U+76F4</td>
+            <td xml:lang="zh-Hans">直</td>
+            <td xml:lang="zh-Hant">直</td>
+            <td xml:lang="ja">直</td>
+            <td xml:lang="ko">直</td>
+          </tr>
+          <tr>
+            <td>U+9AA8</td>
+            <td xml:lang="zh-Hans">骨</td>
+            <td xml:lang="zh-Hant">骨</td>
+            <td xml:lang="ja">骨</td>
+            <td xml:lang="ko">骨</td>
+          </tr>
+          <tr>
+            <td>U+5203</td>
+            <td xml:lang="zh-Hans">刃</td>
+            <td xml:lang="zh-Hant">刃</td>
+            <td xml:lang="ja">刃</td>
+            <td xml:lang="ko">刃</td>
+          </tr>
+          <tr>
+            <td>U+4EE4</td>
+            <td xml:lang="zh-Hans">令</td>
+            <td xml:lang="zh-Hant">令</td>
+            <td xml:lang="ja">令</td>
+            <td xml:lang="ko">令</td>
+          </tr>
+          <tr>
+            <td>U+8FD4</td>
+            <td xml:lang="zh-Hans">返</td>
+            <td xml:lang="zh-Hant">返</td>
+            <td xml:lang="ja">返</td>
+            <td xml:lang="ko">返</td>
+          </tr>
+          <tr>
+            <td>U+6B21</td>
+            <td xml:lang="zh-Hans">次</td>
+            <td xml:lang="zh-Hant">次</td>
+            <td xml:lang="ja">次</td>
+            <td xml:lang="ko">次</td>
+          </tr>
+          <tr>
+            <td>U+9038</td>
+            <td xml:lang="zh-Hans">逸</td>
+            <td xml:lang="zh-Hant">逸</td>
+            <td xml:lang="ja">逸</td>
+            <td xml:lang="ko">逸</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>First four</td>
+            <td xml:lang="zh-Hans">直骨刃令</td>
+            <td xml:lang="zh-Hant">直骨刃令</td>
+            <td xml:lang="ja">直骨刃令</td>
+            <td xml:lang="ko">直骨刃令</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <section anchor="runs">
+      <name>Repeated Text Runs</name>
+      <t>The elements in this section all hold the same run of text,
+      the characters of <xref target="unified-table"/> separated by
+      spaces.  Within each group only the language tag differs.</t>
+
+      <section anchor="runs-paragraphs">
+        <name>Paragraphs</name>
+        <t xml:lang="zh-Hans">直 骨 刃 令 返 次 逸</t>
+        <t xml:lang="zh-Hant">直 骨 刃 令 返 次 逸</t>
+        <t xml:lang="ja">直 骨 刃 令 返 次 逸</t>
+        <t xml:lang="ko">直 骨 刃 令 返 次 逸</t>
+        <t>For comparison, the same run with no language tag of its own,
+        which inherits the document language:</t>
+        <t>直 骨 刃 令 返 次 逸</t>
+      </section>
+
+      <section anchor="runs-lists">
+        <name>List Items</name>
+        <ul>
+          <li xml:lang="zh-Hans">直 骨 刃 令 返 次 逸</li>
+          <li xml:lang="zh-Hant">直 骨 刃 令 返 次 逸</li>
+          <li xml:lang="ja">直 骨 刃 令 返 次 逸</li>
+          <li xml:lang="ko">直 骨 刃 令 返 次 逸</li>
+        </ul>
+        <ol>
+          <li xml:lang="zh-Hans">直 骨 刃 令 返 次 逸</li>
+          <li xml:lang="zh-Hant">直 骨 刃 令 返 次 逸</li>
+          <li xml:lang="ja">直 骨 刃 令 返 次 逸</li>
+          <li xml:lang="ko">直 骨 刃 令 返 次 逸</li>
+        </ol>
+      </section>
+
+      <section anchor="runs-definitions">
+        <name>Definitions</name>
+        <dl>
+          <dt>zh-Hans</dt>
+          <dd xml:lang="zh-Hans">直 骨 刃 令 返 次 逸</dd>
+          <dt>zh-Hant</dt>
+          <dd xml:lang="zh-Hant">直 骨 刃 令 返 次 逸</dd>
+          <dt>ja</dt>
+          <dd xml:lang="ja">直 骨 刃 令 返 次 逸</dd>
+          <dt>ko</dt>
+          <dd xml:lang="ko">直 骨 刃 令 返 次 逸</dd>
+        </dl>
+      </section>
+
+      <section anchor="runs-quotes">
+        <name>Quotations</name>
+        <blockquote xml:lang="zh-Hans">直 骨 刃 令 返 次 逸</blockquote>
+        <blockquote xml:lang="zh-Hant">直 骨 刃 令 返 次 逸</blockquote>
+        <blockquote xml:lang="ja">直 骨 刃 令 返 次 逸</blockquote>
+        <blockquote xml:lang="ko">直 骨 刃 令 返 次 逸</blockquote>
+      </section>
+
+      <section anchor="runs-inline">
+        <name>Inline</name>
+        <t>Emphasis:
+        <em xml:lang="zh-Hans">直 骨 刃 令 返 次 逸</em> (zh-Hans),
+        <em xml:lang="zh-Hant">直 骨 刃 令 返 次 逸</em> (zh-Hant),
+        <em xml:lang="ja">直 骨 刃 令 返 次 逸</em> (ja),
+        <em xml:lang="ko">直 骨 刃 令 返 次 逸</em> (ko).</t>
+        <t>Strong:
+        <strong xml:lang="zh-Hans">直 骨 刃 令 返 次 逸</strong> (zh-Hans),
+        <strong xml:lang="zh-Hant">直 骨 刃 令 返 次 逸</strong> (zh-Hant),
+        <strong xml:lang="ja">直 骨 刃 令 返 次 逸</strong> (ja),
+        <strong xml:lang="ko">直 骨 刃 令 返 次 逸</strong> (ko).</t>
+        <t>Fixed width:
+        <tt xml:lang="zh-Hans">直 骨 刃 令 返 次 逸</tt> (zh-Hans),
+        <tt xml:lang="zh-Hant">直 骨 刃 令 返 次 逸</tt> (zh-Hant),
+        <tt xml:lang="ja">直 骨 刃 令 返 次 逸</tt> (ja),
+        <tt xml:lang="ko">直 骨 刃 令 返 次 逸</tt> (ko).</t>
+      </section>
+
+      <section anchor="runs-table">
+        <name>Table Rows</name>
+        <table anchor="runs-by-row">
+          <name>One Language per Row</name>
+          <thead>
+            <tr>
+              <th>Language</th>
+              <th>Text</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr xml:lang="zh-Hans">
+              <td xml:lang="en">zh-Hans</td>
+              <td>直 骨 刃 令 返 次 逸</td>
+            </tr>
+            <tr xml:lang="zh-Hant">
+              <td xml:lang="en">zh-Hant</td>
+              <td>直 骨 刃 令 返 次 逸</td>
+            </tr>
+            <tr xml:lang="ja">
+              <td xml:lang="en">ja</td>
+              <td>直 骨 刃 令 返 次 逸</td>
+            </tr>
+            <tr xml:lang="ko">
+              <td xml:lang="en">ko</td>
+              <td>直 骨 刃 令 返 次 逸</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+
+    <section anchor="blocks">
+      <name>Block Elements</name>
+
+      <section anchor="paragraphs">
+        <name>Paragraphs</name>
+        <t xml:lang="zh-Hans">互联网工程任务组负责制定互联网标准。</t>
+        <t xml:lang="zh-Hant">網際網路工程任務組負責制定網際網路標準。</t>
+        <t xml:lang="ja">インターネット技術特別調査委員会はインターネット標準を策定する。</t>
+        <t xml:lang="ko">국제 인터넷 표준화 기구는 인터넷 표준을 제정한다.</t>
+        <t>A paragraph with no xml:lang of its own inherits the document
+        language, here English.</t>
+      </section>
+
+      <section anchor="lists">
+        <name>Lists</name>
+        <t>Language on individual list items:</t>
+        <ul>
+          <li xml:lang="zh-Hans">直接返回骨干网络</li>
+          <li xml:lang="zh-Hant">直接返回骨幹網路</li>
+          <li xml:lang="ja">直接、基幹ネットワークに返す</li>
+          <li xml:lang="ko">기간망으로 직접 반환</li>
+        </ul>
+        <t>Language on a whole list:</t>
+        <ol xml:lang="ja">
+          <li>一番目</li>
+          <li>二番目</li>
+          <li>三番目</li>
+        </ol>
+        <t>Language on terms and definitions separately:</t>
+        <dl>
+          <dt xml:lang="zh-Hans">协议</dt>
+          <dd xml:lang="zh-Hant">協定</dd>
+          <dt xml:lang="ja">プロトコル</dt>
+          <dd xml:lang="ko">프로토콜</dd>
+        </dl>
+      </section>
+
+      <section anchor="quotes">
+        <name>Quotations and Asides</name>
+        <blockquote xml:lang="zh-Hant">千里之行，始於足下。</blockquote>
+        <blockquote xml:lang="zh-Hans">千里之行，始于足下。</blockquote>
+        <blockquote xml:lang="ja">千里の道も一歩から。</blockquote>
+        <blockquote xml:lang="ko">천 리 길도 한 걸음부터.</blockquote>
+        <aside xml:lang="ja">
+          <t>補足：この段落は日本語です。</t>
+        </aside>
+      </section>
+
+      <section anchor="figures">
+        <name>Figures</name>
+        <figure anchor="fig-ja" xml:lang="ja">
+          <name>直接接続の例</name>
+          <artwork type="ascii-art"><![CDATA[
++--------+        +--------+
+| 送信側 | -----> | 受信側 |
++--------+        +--------+
+]]></artwork>
+        </figure>
+        <figure anchor="fig-ko">
+          <name xml:lang="ko">직접 연결의 예</name>
+          <artwork type="ascii-art" xml:lang="ko"><![CDATA[
++--------+        +--------+
+| 송신자 | -----> | 수신자 |
++--------+        +--------+
+]]></artwork>
+        </figure>
+      </section>
+    </section>
+
+    <section anchor="inline">
+      <name>Inline Elements</name>
+      <t>An English sentence can mix languages inline:
+      <em xml:lang="zh-Hans">直接</em> (Simplified Chinese),
+      <em xml:lang="zh-Hant">直接</em> (Traditional Chinese),
+      <strong xml:lang="ja">直接</strong> (Japanese), and
+      <tt xml:lang="ko">直接</tt> (Korean, in Hanja).</t>
+      <t xml:lang="ja">日本語の段落の中に<em xml:lang="zh-Hans">简体中文</em>、
+      <em xml:lang="zh-Hant">繁體中文</em>、<em xml:lang="ko">한국어</em>を
+      入れ子にすることもできる。</t>
+      <t>Links can be tagged too:
+      <eref target="https://www.example.com/zh-hans" xml:lang="zh-Hans">示例网站</eref>,
+      <eref target="https://www.example.com/zh-hant" xml:lang="zh-Hant">範例網站</eref>,
+      <eref target="https://www.example.com/ja" xml:lang="ja">サンプルサイト</eref>,
+      <eref target="https://www.example.com/ko" xml:lang="ko">예시 사이트</eref>.</t>
+      <t>So can cross-references with their own text:
+      <xref target="names-ja" xml:lang="ja">日本語の節</xref> and
+      <xref target="names-ko" xml:lang="ko">한국어 절</xref>.
+      References: <xref target="GB18030"/>, <xref target="CNS11643"/>,
+      <xref target="JISX0213"/>, <xref target="KSX1001"/>.</t>
+    </section>
+
+    <section anchor="names">
+      <name>Section Names</name>
+      <t>The sections below have names in each language, which also
+      appear in the table of contents.</t>
+      <section anchor="names-zh-hans">
+        <name xml:lang="zh-Hans">简体中文的章节</name>
+        <t xml:lang="zh-Hans">本节的标题和正文都是简体中文。</t>
+      </section>
+      <section anchor="names-zh-hant">
+        <name xml:lang="zh-Hant">繁體中文的章節</name>
+        <t xml:lang="zh-Hant">本節的標題和內文都是繁體中文。</t>
+      </section>
+      <section anchor="names-ja">
+        <name xml:lang="ja">日本語の節</name>
+        <t xml:lang="ja">この節は見出しも本文も日本語です。</t>
+      </section>
+      <section anchor="names-ko" xml:lang="ko">
+        <name>한국어 절</name>
+        <t>이 절은 절 전체에 언어 태그가 지정되어 있습니다.</t>
+      </section>
+    </section>
+
+    <section anchor="contacts">
+      <name>Contacts</name>
+      <t>Inline contacts:
+      <contact fullname="李华" asciiFullname="Li Hua" xml:lang="zh-Hans"/>,
+      <contact fullname="林志明" asciiFullname="Lin Chih-Ming" xml:lang="zh-Hant"/>,
+      <contact fullname="鈴木 花子" asciiFullname="Hanako Suzuki" xml:lang="ja"/>, and
+      <contact fullname="박서연" asciiFullname="Park Seo-yeon" xml:lang="ko"/>.</t>
+      <t>Contacts given in full:</t>
+      <contact fullname="李华" asciiFullname="Li Hua" xml:lang="zh-Hans">
+        <organization ascii="Example University" xml:lang="zh-Hans">示例大学</organization>
+        <address>
+          <postal>
+            <street ascii="800 Dongchuan Road, Minhang District">闵行区东川路800号</street>
+            <city ascii="Shanghai">上海市</city>
+            <code>200240</code>
+            <country>China</country>
+          </postal>
+          <email>li@example.cn</email>
+        </address>
+      </contact>
+      <contact fullname="林志明" asciiFullname="Lin Chih-Ming">
+        <organization ascii="Example University" xml:lang="zh-Hant">範例大學</organization>
+        <address xml:lang="zh-Hant">
+          <postal>
+            <postalLine>臺中市西屯區臺灣大道三段99號</postalLine>
+            <postalLine>Taiwan</postalLine>
+          </postal>
+          <email>lin@example.tw</email>
+        </address>
+      </contact>
+      <contact fullname="鈴木 花子" asciiFullname="Hanako Suzuki" xml:lang="ja">
+        <organization ascii="Example University" xml:lang="ja">サンプル大学</organization>
+        <address>
+          <postal>
+            <street ascii="4-1-1 Nakanoshima, Kita-ku" xml:lang="ja">北区中之島4-1-1</street>
+            <region ascii="Osaka" xml:lang="ja">大阪府</region>
+            <code>530-0005</code>
+            <country>Japan</country>
+          </postal>
+          <email>suzuki@example.jp</email>
+        </address>
+      </contact>
+      <contact fullname="박서연" asciiFullname="Park Seo-yeon" xml:lang="ko">
+        <organization ascii="Example University" xml:lang="ko">예시대학교</organization>
+        <address>
+          <postal>
+            <street ascii="55 Centum jungang-ro, Haeundae-gu">해운대구 센텀중앙로 55</street>
+            <city ascii="Busan">부산광역시</city>
+            <code>48058</code>
+            <country>South Korea</country>
+          </postal>
+          <email>park@example.kr</email>
+        </address>
+      </contact>
+    </section>
+
+    <section anchor="security">
+      <name>Security Considerations</name>
+      <t>This document is a test input and raises no security issues.</t>
+    </section>
+  </middle>
+
+  <back>
+    <references>
+      <name>Informative References</name>
+      <reference anchor="GB18030">
+        <front>
+          <title ascii="Information technology - Chinese coded character set" xml:lang="zh-Hans">信息技术 中文编码字符集</title>
+          <author>
+            <organization ascii="Standardization Administration of China" xml:lang="zh-Hans">国家标准化管理委员会</organization>
+          </author>
+          <date year="2022"/>
+        </front>
+        <refcontent>GB 18030-2022</refcontent>
+      </reference>
+      <reference anchor="CNS11643">
+        <front>
+          <title ascii="Chinese Standard Interchange Code" xml:lang="zh-Hant">中文標準交換碼</title>
+          <author>
+            <organization ascii="Bureau of Standards, Metrology and Inspection" xml:lang="zh-Hant">經濟部標準檢驗局</organization>
+          </author>
+          <date year="2007"/>
+        </front>
+        <refcontent>CNS 11643</refcontent>
+      </reference>
+      <reference anchor="JISX0213">
+        <front>
+          <title ascii="7-bit and 8-bit double byte coded extended KANJI sets for information interchange" xml:lang="ja">7ビット及び8ビットの2バイト情報交換用符号化拡張漢字集合</title>
+          <author fullname="山田 一郎" asciiFullname="Ichiro Yamada"
+                  surname="山田" asciiSurname="Yamada"
+                  initials="一郎" asciiInitials="I."
+                  xml:lang="ja"/>
+          <date year="2004"/>
+        </front>
+        <refcontent>JIS X 0213:2004</refcontent>
+        <annotation xml:lang="ja">日本産業規格。</annotation>
+      </reference>
+      <reference anchor="KSX1001">
+        <front>
+          <title ascii="Code for Information Interchange (Hangul and Hanja)" xml:lang="ko">정보 교환용 부호계 (한글 및 한자)</title>
+          <author>
+            <organization ascii="Korean Agency for Technology and Standards" xml:lang="ko">국가기술표준원</organization>
+          </author>
+          <date year="2004"/>
+        </front>
+        <refcontent>KS X 1001:2004</refcontent>
+      </reference>
+    </references>
+  </back>
+</rfc>
