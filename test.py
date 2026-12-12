@@ -3,8 +3,10 @@
 import copy
 import difflib
 import lxml
+import os
 import re
 import sys
+import tempfile
 import unittest
 import xml2rfc
 import xml2rfc.utils
@@ -590,6 +592,160 @@ class HtmlWriterTest(unittest.TestCase):
         result_svg = self.writer.set_font_family(input_svg)
         result = lxml.etree.tostring(result_svg)
         self.assertEqual(result, expected_svg)
+
+
+class HtmlWriterLangTest(unittest.TestCase):
+    """xml:lang in the source is carried through to lang attributes in HTML"""
+
+    template = """<?xml version="1.0" encoding="utf-8"?>
+<rfc ipr="trust200902" docName="draft-lang-test-00" category="info" submissionType="IETF" %s version="3">
+  <front>
+    <title abbrev="Lang" xml:lang="t-title">Language Test</title>
+    <author fullname="Jane Doe" initials="J." surname="Doe">
+      <organization xml:lang="t-org">Example</organization>
+    </author>
+    <date year="2026" month="December" day="12"/>
+    <abstract><t xml:lang="t-abstract">Abstract text.</t></abstract>
+  </front>
+  <middle>
+    <section anchor="intro" xml:lang="t-section">
+      <name xml:lang="t-name">Introduction</name>
+      <t xml:lang="t-t">Guten <em xml:lang="t-em">Tag</em></t>
+      <t anchor="anch" xml:lang="t-anchored">Anchored</t>
+      <t>No language here</t>
+      <t>See <xref target="REF"/>.</t>
+      <ul><li xml:lang="t-li">one</li></ul>
+      <dl><dt xml:lang="t-dt">term</dt><dd xml:lang="t-dd">def</dd></dl>
+      <blockquote xml:lang="t-bq">Quote</blockquote>
+      <table><thead><tr><th xml:lang="t-th">H</th></tr></thead><tbody><tr><td xml:lang="t-td">D</td></tr></tbody></table>
+      <t>Thanks to <contact fullname="A B" xml:lang="t-contact"/> and
+         <contact fullname="\u7530\u4e2d" asciiFullname="Tanaka" xml:lang="t-contact-ascii"/>.</t>
+    </section>
+    <section xml:lang="t-toc-section">
+      <name>Section language</name>
+      <t>Text</t>
+    </section>
+    <section>
+      <name>Contributors</name>
+      <contact fullname="\u7530\u4e2d \u592a\u90ce" asciiFullname="Taro Tanaka" xml:lang="t-c1">
+        <organization ascii="Example Corp" xml:lang="t-c1-org">\u682a\u5f0f\u4f1a\u793e\u4f8b</organization>
+        <address>
+          <postal>
+            <extaddr xml:lang="t-c1-extaddr">Bldg 5F</extaddr>
+            <street xml:lang="t-c1-street">1-2-3 Marunouchi</street>
+            <region xml:lang="t-c1-region">Tokyo</region>
+            <code xml:lang="t-c1-code">100-0005</code>
+            <country xml:lang="t-c1-country">Japan</country>
+          </postal>
+          <phone xml:lang="t-c1-phone">+81 3 5555 0100</phone>
+          <email xml:lang="t-c1-email">taro@example.com</email>
+          <email xml:lang="t-c1-email2">t@example.org</email>
+          <uri xml:lang="t-c1-uri">https://example.com/t</uri>
+        </address>
+      </contact>
+      <contact fullname="Plain Person" xml:lang="t-c2">
+        <address xml:lang="t-c2-address">
+          <postal>
+            <postalLine xml:lang="t-c2-line">Somewhere 1</postalLine>
+            <postalLine xml:lang="t-c2-line">Nowhere</postalLine>
+          </postal>
+          <email>plain@example.com</email>
+        </address>
+      </contact>
+      <contact fullname="Mixed Person">
+        <address>
+          <postal>
+            <postalLine xml:lang="t-c3-line">Somewhere 2</postalLine>
+            <postalLine>Elsewhere</postalLine>
+          </postal>
+        </address>
+      </contact>
+    </section>
+  </middle>
+  <back>
+    <references>
+      <name>References</name>
+      <reference anchor="REF">
+        <front>
+          <title xml:lang="t-reftitle">A Ref</title>
+          <author fullname="X Y" surname="Y" initials="X." xml:lang="t-refauthor"/>
+          <author><organization xml:lang="t-reforg">Org</organization></author>
+          <date year="2020"/>
+        </front>
+      </reference>
+    </references>
+  </back>
+</rfc>
+"""
+    tags = {
+        't-title': 'h1', 't-org': 'div span',  # front page, and authors' addresses
+        't-abstract': 'p', 't-section': 'section',
+        't-name': 'a a',  # table of contents, and heading
+        't-t': 'p', 't-em': 'em', 't-anchored': 'p',
+        't-li': 'li', 't-dt': 'dt', 't-dd': 'dd', 't-bq': 'blockquote',
+        't-th': 'th', 't-td': 'td',
+        # <contact> and <author>, and the elements they can contain
+        't-contact': 'span', 't-contact-ascii': 'span',
+        't-c1': 'div', 't-c1-org': 'span', 't-c1-extaddr': 'span',
+        't-c1-street': 'span', 't-c1-region': 'span', 't-c1-code': 'span',
+        't-c1-country': 'span', 't-c1-email': 'a', 't-c1-email2': 'a',
+        # repeated in the ascii and non-ascii renderings of the contact
+        't-c1-phone': 'a a', 't-c1-uri': 'a a',
+        't-c2': 'address', 't-c2-line': 'span', 't-c2-address': 'a',
+        't-reftitle': 'span', 't-refauthor': 'span', 't-reforg': 'span',
+        't-toc-section': 'a section',  # its entry in the table of contents, and the section
+    }
+
+    def html_tree(self, rfc_attrs):
+        xml2rfc.log.quiet = True
+        with tempfile.NamedTemporaryFile('w', suffix='.xml', encoding='utf-8', delete=False) as f:
+            f.write(self.template % rfc_attrs)
+        self.addCleanup(os.unlink, f.name)
+        parser = xml2rfc.XmlRfcParser(f.name, quiet=True, options=default_options,
+                                      **options_for_xmlrfcparser)
+        writer = xml2rfc.HtmlWriter(parser.parse(), quiet=True)
+        return writer.html_tree()
+
+    def test_root_lang_from_xml_lang(self):
+        tree = self.html_tree('xml:lang="fr"')
+        self.assertEqual(tree.get('lang'), 'fr')
+
+    def test_root_lang_defaults_to_en(self):
+        tree = self.html_tree('')
+        self.assertEqual(tree.get('lang'), 'en')
+
+    def test_element_lang(self):
+        tree = self.html_tree('xml:lang="fr"')
+        for lang, tag in self.tags.items():
+            found = tree.xpath('//*[@lang="%s"]' % lang)
+            self.assertEqual([e.tag for e in found], tag.split(), 'xml:lang="%s"' % lang)
+
+    def test_lang_not_on_ascii_equivalent(self):
+        tree = self.html_tree('')
+        for lang in ('t-contact-ascii', 't-c1', 't-c1-org'):
+            e = tree.xpath('//*[@lang="%s"]' % lang)[0]
+            classes = [e.get('class')] + [a.get('class') for a in e.iterancestors()]
+            self.assertIn('non-ascii', classes, lang)
+            self.assertNotIn('ascii', classes, lang)
+
+    def test_no_lang_when_address_lines_disagree(self):
+        tree = self.html_tree('')
+        self.assertEqual(tree.xpath('//*[@lang="t-c3-line"]'), [])
+
+    def test_toc_entry_lang(self):
+        # from the <name>, or else from the enclosing <section>
+        tree = self.html_tree('tocInclude="true"')
+        for lang in ('t-name', 't-toc-section'):
+            found = tree.xpath('//div[@id="toc"]//a[@lang="%s"]' % lang)
+            self.assertEqual(len(found), 1, lang)
+        # but not from the document as a whole
+        tree = self.html_tree('tocInclude="true" xml:lang="fr"')
+        self.assertEqual(tree.xpath('//div[@id="toc"]//*[@lang]/@lang'), ['t-name', 't-toc-section'])
+
+    def test_no_lang_without_xml_lang(self):
+        tree = self.html_tree('')
+        p = tree.xpath('//p[text()="No language here"]')[0]
+        self.assertIsNone(p.get('lang'))
 
 
 class PrepToolWriterTest(unittest.TestCase):

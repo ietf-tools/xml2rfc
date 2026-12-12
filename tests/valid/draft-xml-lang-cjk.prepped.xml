@@ -1,0 +1,648 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" version="3" ipr="trust200902" docName="draft-xml-lang-cjk-00" category="info" submissionType="independent" xml:lang="en" tocInclude="true" prepTime="2026-12-12T12:25:43" indexInclude="true" scripts="Common,Han,Hangul,Hiragana,Katakana,Latin" sortRefs="false" symRefs="true" tocDepth="3">
+  <front>
+    <title abbrev="xml:lang CJK Test">Language Tagging Test: Chinese, Japanese, and Korean</title>
+    <seriesInfo name="Internet-Draft" value="draft-xml-lang-cjk-00" stream="independent"/>
+    <author fullname="王小明" asciiFullname="Wang Xiaoming" surname="王" asciiSurname="Wang" initials="小明" asciiInitials="X." xml:lang="zh-Hans">
+      <organization ascii="Example Technology Co., Ltd." xml:lang="zh-Hans" showOnFrontPage="true">示例科技有限公司</organization>
+      <address>
+        <postal>
+          <street ascii="1 Zhongguancun Street, Haidian District">海淀区中关村大街1号</street>
+          <city ascii="Beijing">北京市</city>
+          <code>100080</code>
+          <country>China</country>
+        </postal>
+        <email>wang@example.cn</email>
+      </address>
+    </author>
+    <author fullname="陳怡君" asciiFullname="Chen Yi-Chun" surname="陳" asciiSurname="Chen" initials="怡君" asciiInitials="Y." xml:lang="zh-Hant">
+      <organization ascii="Example Technology Inc." xml:lang="zh-Hant" showOnFrontPage="true">範例科技股份有限公司</organization>
+      <address>
+        <postal>
+          <street ascii="7 Xinyi Road Section 5, Xinyi District">信義區信義路五段7號</street>
+          <city ascii="Taipei">臺北市</city>
+          <code>110</code>
+          <country>Taiwan</country>
+        </postal>
+        <email>chen@example.tw</email>
+      </address>
+    </author>
+    <author fullname="田中 太郎" asciiFullname="Taro Tanaka" surname="田中" asciiSurname="Tanaka" initials="太郎" asciiInitials="T." xml:lang="ja">
+      <organization ascii="Example Corporation" xml:lang="ja" showOnFrontPage="true">株式会社サンプル</organization>
+      <address>
+        <postal>
+          <street ascii="1-2-3 Marunouchi, Chiyoda-ku">千代田区丸の内1-2-3</street>
+          <region ascii="Tokyo">東京都</region>
+          <code>100-0005</code>
+          <country>Japan</country>
+        </postal>
+        <email>tanaka@example.jp</email>
+      </address>
+    </author>
+    <author fullname="김민준" asciiFullname="Kim Min-jun" surname="김" asciiSurname="Kim" initials="민준" asciiInitials="M." xml:lang="ko">
+      <organization ascii="Example Co., Ltd." xml:lang="ko" showOnFrontPage="true">주식회사 예시</organization>
+      <address>
+        <postal>
+          <street ascii="110 Sejong-daero, Jung-gu">중구 세종대로 110</street>
+          <city ascii="Seoul">서울특별시</city>
+          <code>04524</code>
+          <country>South Korea</country>
+        </postal>
+        <email>kim@example.kr</email>
+      </address>
+    </author>
+    <date month="12" year="2026" day="12"/>
+    <abstract pn="section-abstract">
+      <t indent="0" pn="section-abstract-1">This document exercises the xml:lang attribute with Simplified
+      Chinese, Traditional Chinese, Japanese, and Korean text.  It is a
+      test input for xml2rfc and is not intended for publication.</t>
+      <t xml:lang="zh-Hans" indent="0" pn="section-abstract-2">本文档用于测试语言标记。</t>
+      <t xml:lang="zh-Hant" indent="0" pn="section-abstract-3">本文件用於測試語言標記。</t>
+      <t xml:lang="ja" indent="0" pn="section-abstract-4">この文書は言語タグのテスト用です。</t>
+      <t xml:lang="ko" indent="0" pn="section-abstract-5">이 문서는 언어 태그를 시험하기 위한 것입니다.</t>
+    </abstract>
+    <boilerplate>
+      <section anchor="status-of-memo" numbered="false" removeInRFC="false" toc="exclude" pn="section-boilerplate.1">
+        <name slugifiedName="name-status-of-this-memo">Status of This Memo</name>
+        <t indent="0" pn="section-boilerplate.1-1">
+        This Internet-Draft is submitted in full conformance with the
+        provisions of BCP 78 and BCP 79.
+        </t>
+        <t indent="0" pn="section-boilerplate.1-2">
+        Internet-Drafts are working documents of the Internet Engineering Task
+        Force (IETF). Note that other groups may also distribute working
+        documents as Internet-Drafts. The list of current Internet-Drafts is
+        at <eref target="https://datatracker.ietf.org/drafts/current/" brackets="none"/>.
+        </t>
+        <t indent="0" pn="section-boilerplate.1-3">
+        Internet-Drafts are draft documents valid for a maximum of six months
+        and may be updated, replaced, or obsoleted by other documents at any
+        time. It is inappropriate to use Internet-Drafts as reference
+        material or to cite them other than as "work in progress."
+        </t>
+        <t indent="0" pn="section-boilerplate.1-4">
+        This Internet-Draft will expire on 15 June 2027.
+        </t>
+      </section>
+      <section anchor="copyright" numbered="false" removeInRFC="false" toc="exclude" pn="section-boilerplate.2">
+        <name slugifiedName="name-copyright-notice">Copyright Notice</name>
+        <t indent="0" pn="section-boilerplate.2-1">
+            Copyright (c) 2026 IETF Trust and the persons identified as the
+            document authors. All rights reserved.
+        </t>
+        <t indent="0" pn="section-boilerplate.2-2">
+            This document is subject to BCP 78 and the IETF Trust's Legal
+            Provisions Relating to IETF Documents
+            (<eref target="https://trustee.ietf.org/license-info" brackets="none"/>) in effect on the date of
+            publication of this document. Please review these documents
+            carefully, as they describe your rights and restrictions with
+            respect to this document.
+        </t>
+      </section>
+    </boilerplate>
+    <toc>
+      <section anchor="toc" numbered="false" removeInRFC="false" toc="exclude" pn="section-toc.1">
+        <name slugifiedName="name-table-of-contents">Table of Contents</name>
+        <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1">
+          <li pn="section-toc.1-1.1">
+            <t indent="0" keepWithNext="true" pn="section-toc.1-1.1.1"><xref derivedContent="1" format="counter" sectionFormat="of" target="section-1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-introduction">Introduction</xref></t>
+          </li>
+          <li pn="section-toc.1-1.2">
+            <t indent="0" keepWithNext="true" pn="section-toc.1-1.2.1"><xref derivedContent="2" format="counter" sectionFormat="of" target="section-2"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-unified-han-characters">Unified Han Characters</xref></t>
+          </li>
+          <li pn="section-toc.1-1.3">
+            <t indent="0" pn="section-toc.1-1.3.1"><xref derivedContent="3" format="counter" sectionFormat="of" target="section-3"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-repeated-text-runs">Repeated Text Runs</xref></t>
+            <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1.3.2">
+              <li pn="section-toc.1-1.3.2.1">
+                <t indent="0" keepWithNext="true" pn="section-toc.1-1.3.2.1.1"><xref derivedContent="3.1" format="counter" sectionFormat="of" target="section-3.1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-paragraphs">Paragraphs</xref></t>
+              </li>
+              <li pn="section-toc.1-1.3.2.2">
+                <t indent="0" pn="section-toc.1-1.3.2.2.1"><xref derivedContent="3.2" format="counter" sectionFormat="of" target="section-3.2"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-list-items">List Items</xref></t>
+              </li>
+              <li pn="section-toc.1-1.3.2.3">
+                <t indent="0" pn="section-toc.1-1.3.2.3.1"><xref derivedContent="3.3" format="counter" sectionFormat="of" target="section-3.3"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-definitions">Definitions</xref></t>
+              </li>
+              <li pn="section-toc.1-1.3.2.4">
+                <t indent="0" pn="section-toc.1-1.3.2.4.1"><xref derivedContent="3.4" format="counter" sectionFormat="of" target="section-3.4"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-quotations">Quotations</xref></t>
+              </li>
+              <li pn="section-toc.1-1.3.2.5">
+                <t indent="0" pn="section-toc.1-1.3.2.5.1"><xref derivedContent="3.5" format="counter" sectionFormat="of" target="section-3.5"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-inline">Inline</xref></t>
+              </li>
+              <li pn="section-toc.1-1.3.2.6">
+                <t indent="0" pn="section-toc.1-1.3.2.6.1"><xref derivedContent="3.6" format="counter" sectionFormat="of" target="section-3.6"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-table-rows">Table Rows</xref></t>
+              </li>
+            </ul>
+          </li>
+          <li pn="section-toc.1-1.4">
+            <t indent="0" pn="section-toc.1-1.4.1"><xref derivedContent="4" format="counter" sectionFormat="of" target="section-4"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-block-elements">Block Elements</xref></t>
+            <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1.4.2">
+              <li pn="section-toc.1-1.4.2.1">
+                <t indent="0" pn="section-toc.1-1.4.2.1.1"><xref derivedContent="4.1" format="counter" sectionFormat="of" target="section-4.1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-paragraphs-2">Paragraphs</xref></t>
+              </li>
+              <li pn="section-toc.1-1.4.2.2">
+                <t indent="0" pn="section-toc.1-1.4.2.2.1"><xref derivedContent="4.2" format="counter" sectionFormat="of" target="section-4.2"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-lists">Lists</xref></t>
+              </li>
+              <li pn="section-toc.1-1.4.2.3">
+                <t indent="0" pn="section-toc.1-1.4.2.3.1"><xref derivedContent="4.3" format="counter" sectionFormat="of" target="section-4.3"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-quotations-and-asides">Quotations and Asides</xref></t>
+              </li>
+              <li pn="section-toc.1-1.4.2.4">
+                <t indent="0" pn="section-toc.1-1.4.2.4.1"><xref derivedContent="4.4" format="counter" sectionFormat="of" target="section-4.4"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-figures">Figures</xref></t>
+              </li>
+            </ul>
+          </li>
+          <li pn="section-toc.1-1.5">
+            <t indent="0" pn="section-toc.1-1.5.1"><xref derivedContent="5" format="counter" sectionFormat="of" target="section-5"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-inline-elements">Inline Elements</xref></t>
+          </li>
+          <li pn="section-toc.1-1.6">
+            <t indent="0" pn="section-toc.1-1.6.1"><xref derivedContent="6" format="counter" sectionFormat="of" target="section-6"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-section-names">Section Names</xref></t>
+            <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1.6.2">
+              <li pn="section-toc.1-1.6.2.1">
+                <t indent="0" pn="section-toc.1-1.6.2.1.1"><xref derivedContent="6.1" format="counter" sectionFormat="of" target="section-6.1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name--3" xml:lang="zh-Hans">简体中文的章节</xref></t>
+              </li>
+              <li pn="section-toc.1-1.6.2.2">
+                <t indent="0" pn="section-toc.1-1.6.2.2.1"><xref derivedContent="6.2" format="counter" sectionFormat="of" target="section-6.2"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name--4" xml:lang="zh-Hant">繁體中文的章節</xref></t>
+              </li>
+              <li pn="section-toc.1-1.6.2.3">
+                <t indent="0" pn="section-toc.1-1.6.2.3.1"><xref derivedContent="6.3" format="counter" sectionFormat="of" target="section-6.3"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name--5" xml:lang="ja">日本語の節</xref></t>
+              </li>
+              <li pn="section-toc.1-1.6.2.4">
+                <t indent="0" pn="section-toc.1-1.6.2.4.1"><xref derivedContent="6.4" format="counter" sectionFormat="of" target="section-6.4"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name--6" xml:lang="ko">한국어 절</xref></t>
+              </li>
+            </ul>
+          </li>
+          <li pn="section-toc.1-1.7">
+            <t indent="0" pn="section-toc.1-1.7.1"><xref derivedContent="7" format="counter" sectionFormat="of" target="section-7"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-contacts">Contacts</xref></t>
+          </li>
+          <li pn="section-toc.1-1.8">
+            <t indent="0" pn="section-toc.1-1.8.1"><xref derivedContent="8" format="counter" sectionFormat="of" target="section-8"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-security-considerations">Security Considerations</xref></t>
+          </li>
+          <li pn="section-toc.1-1.9">
+            <t indent="0" pn="section-toc.1-1.9.1"><xref derivedContent="9" format="counter" sectionFormat="of" target="section-9"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-informative-references">Informative References</xref></t>
+          </li>
+          <li pn="section-toc.1-1.10">
+            <t indent="0" pn="section-toc.1-1.10.1"><xref derivedContent="" format="none" sectionFormat="of" target="section-appendix.a"/><xref derivedContent="" format="title" sectionFormat="of" target="name-authors-addresses">Authors' Addresses</xref></t>
+          </li>
+        </ul>
+      </section>
+    </toc>
+  </front>
+  <middle>
+    <section anchor="intro" numbered="true" removeInRFC="false" toc="include" pn="section-1">
+      <name slugifiedName="name-introduction">Introduction</name>
+      <t indent="0" pn="section-1-1">Unicode assigns a single code point to many Han characters that
+      are written differently in different regions.  Plain text cannot
+      say which form is wanted; the language of the surrounding content
+      decides.  In HTML that information is carried by the lang
+      attribute, which xml2rfc derives from xml:lang in the source.</t>
+      <t indent="0" pn="section-1-2">Each section below repeats the same content in four languages:</t>
+      <dl indent="3" newline="false" spacing="normal" pn="section-1-3">
+        <dt pn="section-1-3.1">zh-Hans</dt>
+        <dd xml:lang="zh-Hans" pn="section-1-3.2">简体中文</dd>
+        <dt pn="section-1-3.3">zh-Hant</dt>
+        <dd xml:lang="zh-Hant" pn="section-1-3.4">繁體中文</dd>
+        <dt pn="section-1-3.5">ja</dt>
+        <dd xml:lang="ja" pn="section-1-3.6">日本語</dd>
+        <dt pn="section-1-3.7">ko</dt>
+        <dd xml:lang="ko" pn="section-1-3.8">한국어</dd>
+      </dl>
+    </section>
+    <section anchor="unified" numbered="true" removeInRFC="false" toc="include" pn="section-2">
+      <name slugifiedName="name-unified-han-characters">Unified Han Characters</name>
+      <t indent="0" pn="section-2-1">Every row of <xref target="unified-table" format="default" sectionFormat="of" derivedContent="Table 1"/> holds one code point
+      four times.  Only the language tag differs between the cells, so
+      any visible difference comes from language-specific glyph
+      selection.</t>
+      <table anchor="unified-table" align="center" pn="table-1">
+        <name slugifiedName="name-the-same-code-points-in-fou">The Same Code Points in Four Languages</name>
+        <thead>
+          <tr>
+            <th align="left" colspan="1" rowspan="1">Code Point</th>
+            <th align="left" colspan="1" rowspan="1">zh-Hans</th>
+            <th align="left" colspan="1" rowspan="1">zh-Hant</th>
+            <th align="left" colspan="1" rowspan="1">ja</th>
+            <th align="left" colspan="1" rowspan="1">ko</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left" colspan="1" rowspan="1">U+76F4</td>
+            <td xml:lang="zh-Hans" align="left" colspan="1" rowspan="1">直</td>
+            <td xml:lang="zh-Hant" align="left" colspan="1" rowspan="1">直</td>
+            <td xml:lang="ja" align="left" colspan="1" rowspan="1">直</td>
+            <td xml:lang="ko" align="left" colspan="1" rowspan="1">直</td>
+          </tr>
+          <tr>
+            <td align="left" colspan="1" rowspan="1">U+9AA8</td>
+            <td xml:lang="zh-Hans" align="left" colspan="1" rowspan="1">骨</td>
+            <td xml:lang="zh-Hant" align="left" colspan="1" rowspan="1">骨</td>
+            <td xml:lang="ja" align="left" colspan="1" rowspan="1">骨</td>
+            <td xml:lang="ko" align="left" colspan="1" rowspan="1">骨</td>
+          </tr>
+          <tr>
+            <td align="left" colspan="1" rowspan="1">U+5203</td>
+            <td xml:lang="zh-Hans" align="left" colspan="1" rowspan="1">刃</td>
+            <td xml:lang="zh-Hant" align="left" colspan="1" rowspan="1">刃</td>
+            <td xml:lang="ja" align="left" colspan="1" rowspan="1">刃</td>
+            <td xml:lang="ko" align="left" colspan="1" rowspan="1">刃</td>
+          </tr>
+          <tr>
+            <td align="left" colspan="1" rowspan="1">U+4EE4</td>
+            <td xml:lang="zh-Hans" align="left" colspan="1" rowspan="1">令</td>
+            <td xml:lang="zh-Hant" align="left" colspan="1" rowspan="1">令</td>
+            <td xml:lang="ja" align="left" colspan="1" rowspan="1">令</td>
+            <td xml:lang="ko" align="left" colspan="1" rowspan="1">令</td>
+          </tr>
+          <tr>
+            <td align="left" colspan="1" rowspan="1">U+8FD4</td>
+            <td xml:lang="zh-Hans" align="left" colspan="1" rowspan="1">返</td>
+            <td xml:lang="zh-Hant" align="left" colspan="1" rowspan="1">返</td>
+            <td xml:lang="ja" align="left" colspan="1" rowspan="1">返</td>
+            <td xml:lang="ko" align="left" colspan="1" rowspan="1">返</td>
+          </tr>
+          <tr>
+            <td align="left" colspan="1" rowspan="1">U+6B21</td>
+            <td xml:lang="zh-Hans" align="left" colspan="1" rowspan="1">次</td>
+            <td xml:lang="zh-Hant" align="left" colspan="1" rowspan="1">次</td>
+            <td xml:lang="ja" align="left" colspan="1" rowspan="1">次</td>
+            <td xml:lang="ko" align="left" colspan="1" rowspan="1">次</td>
+          </tr>
+          <tr>
+            <td align="left" colspan="1" rowspan="1">U+9038</td>
+            <td xml:lang="zh-Hans" align="left" colspan="1" rowspan="1">逸</td>
+            <td xml:lang="zh-Hant" align="left" colspan="1" rowspan="1">逸</td>
+            <td xml:lang="ja" align="left" colspan="1" rowspan="1">逸</td>
+            <td xml:lang="ko" align="left" colspan="1" rowspan="1">逸</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td align="left" colspan="1" rowspan="1">First four</td>
+            <td xml:lang="zh-Hans" align="left" colspan="1" rowspan="1">直骨刃令</td>
+            <td xml:lang="zh-Hant" align="left" colspan="1" rowspan="1">直骨刃令</td>
+            <td xml:lang="ja" align="left" colspan="1" rowspan="1">直骨刃令</td>
+            <td xml:lang="ko" align="left" colspan="1" rowspan="1">直骨刃令</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+    <section anchor="runs" numbered="true" removeInRFC="false" toc="include" pn="section-3">
+      <name slugifiedName="name-repeated-text-runs">Repeated Text Runs</name>
+      <t indent="0" pn="section-3-1">The elements in this section all hold the same run of text,
+      the characters of <xref target="unified-table" format="default" sectionFormat="of" derivedContent="Table 1"/> separated by
+      spaces.  Within each group only the language tag differs.</t>
+      <section anchor="runs-paragraphs" numbered="true" removeInRFC="false" toc="include" pn="section-3.1">
+        <name slugifiedName="name-paragraphs">Paragraphs</name>
+        <t xml:lang="zh-Hans" indent="0" pn="section-3.1-1">直 骨 刃 令 返 次 逸</t>
+        <t xml:lang="zh-Hant" indent="0" pn="section-3.1-2">直 骨 刃 令 返 次 逸</t>
+        <t xml:lang="ja" indent="0" pn="section-3.1-3">直 骨 刃 令 返 次 逸</t>
+        <t xml:lang="ko" indent="0" pn="section-3.1-4">直 骨 刃 令 返 次 逸</t>
+        <t indent="0" pn="section-3.1-5">For comparison, the same run with no language tag of its own,
+        which inherits the document language:</t>
+        <t indent="0" pn="section-3.1-6">直 骨 刃 令 返 次 逸</t>
+      </section>
+      <section anchor="runs-lists" numbered="true" removeInRFC="false" toc="include" pn="section-3.2">
+        <name slugifiedName="name-list-items">List Items</name>
+        <ul bare="false" empty="false" indent="3" spacing="normal" pn="section-3.2-1">
+          <li xml:lang="zh-Hans" pn="section-3.2-1.1">直 骨 刃 令 返 次 逸</li>
+          <li xml:lang="zh-Hant" pn="section-3.2-1.2">直 骨 刃 令 返 次 逸</li>
+          <li xml:lang="ja" pn="section-3.2-1.3">直 骨 刃 令 返 次 逸</li>
+          <li xml:lang="ko" pn="section-3.2-1.4">直 骨 刃 令 返 次 逸</li>
+        </ul>
+        <ol indent="adaptive" spacing="normal" start="1" type="1" pn="section-3.2-2">
+          <li xml:lang="zh-Hans" pn="section-3.2-2.1" derivedCounter="1.">直 骨 刃 令 返 次 逸</li>
+          <li xml:lang="zh-Hant" pn="section-3.2-2.2" derivedCounter="2.">直 骨 刃 令 返 次 逸</li>
+          <li xml:lang="ja" pn="section-3.2-2.3" derivedCounter="3.">直 骨 刃 令 返 次 逸</li>
+          <li xml:lang="ko" pn="section-3.2-2.4" derivedCounter="4.">直 骨 刃 令 返 次 逸</li>
+        </ol>
+      </section>
+      <section anchor="runs-definitions" numbered="true" removeInRFC="false" toc="include" pn="section-3.3">
+        <name slugifiedName="name-definitions">Definitions</name>
+        <dl indent="3" newline="false" spacing="normal" pn="section-3.3-1">
+          <dt pn="section-3.3-1.1">zh-Hans</dt>
+          <dd xml:lang="zh-Hans" pn="section-3.3-1.2">直 骨 刃 令 返 次 逸</dd>
+          <dt pn="section-3.3-1.3">zh-Hant</dt>
+          <dd xml:lang="zh-Hant" pn="section-3.3-1.4">直 骨 刃 令 返 次 逸</dd>
+          <dt pn="section-3.3-1.5">ja</dt>
+          <dd xml:lang="ja" pn="section-3.3-1.6">直 骨 刃 令 返 次 逸</dd>
+          <dt pn="section-3.3-1.7">ko</dt>
+          <dd xml:lang="ko" pn="section-3.3-1.8">直 骨 刃 令 返 次 逸</dd>
+        </dl>
+      </section>
+      <section anchor="runs-quotes" numbered="true" removeInRFC="false" toc="include" pn="section-3.4">
+        <name slugifiedName="name-quotations">Quotations</name>
+        <blockquote xml:lang="zh-Hans" pn="section-3.4-1">直 骨 刃 令 返 次 逸</blockquote>
+        <blockquote xml:lang="zh-Hant" pn="section-3.4-2">直 骨 刃 令 返 次 逸</blockquote>
+        <blockquote xml:lang="ja" pn="section-3.4-3">直 骨 刃 令 返 次 逸</blockquote>
+        <blockquote xml:lang="ko" pn="section-3.4-4">直 骨 刃 令 返 次 逸</blockquote>
+      </section>
+      <section anchor="runs-inline" numbered="true" removeInRFC="false" toc="include" pn="section-3.5">
+        <name slugifiedName="name-inline">Inline</name>
+        <t indent="0" pn="section-3.5-1">Emphasis:
+        <em xml:lang="zh-Hans">直 骨 刃 令 返 次 逸</em> (zh-Hans),
+        <em xml:lang="zh-Hant">直 骨 刃 令 返 次 逸</em> (zh-Hant),
+        <em xml:lang="ja">直 骨 刃 令 返 次 逸</em> (ja),
+        <em xml:lang="ko">直 骨 刃 令 返 次 逸</em> (ko).</t>
+        <t indent="0" pn="section-3.5-2">Strong:
+        <strong xml:lang="zh-Hans">直 骨 刃 令 返 次 逸</strong> (zh-Hans),
+        <strong xml:lang="zh-Hant">直 骨 刃 令 返 次 逸</strong> (zh-Hant),
+        <strong xml:lang="ja">直 骨 刃 令 返 次 逸</strong> (ja),
+        <strong xml:lang="ko">直 骨 刃 令 返 次 逸</strong> (ko).</t>
+        <t indent="0" pn="section-3.5-3">Fixed width:
+        <tt xml:lang="zh-Hans">直 骨 刃 令 返 次 逸</tt> (zh-Hans),
+        <tt xml:lang="zh-Hant">直 骨 刃 令 返 次 逸</tt> (zh-Hant),
+        <tt xml:lang="ja">直 骨 刃 令 返 次 逸</tt> (ja),
+        <tt xml:lang="ko">直 骨 刃 令 返 次 逸</tt> (ko).</t>
+      </section>
+      <section anchor="runs-table" numbered="true" removeInRFC="false" toc="include" pn="section-3.6">
+        <name slugifiedName="name-table-rows">Table Rows</name>
+        <table anchor="runs-by-row" align="center" pn="table-2">
+          <name slugifiedName="name-one-language-per-row">One Language per Row</name>
+          <thead>
+            <tr>
+              <th align="left" colspan="1" rowspan="1">Language</th>
+              <th align="left" colspan="1" rowspan="1">Text</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr xml:lang="zh-Hans">
+              <td xml:lang="en" align="left" colspan="1" rowspan="1">zh-Hans</td>
+              <td align="left" colspan="1" rowspan="1">直 骨 刃 令 返 次 逸</td>
+            </tr>
+            <tr xml:lang="zh-Hant">
+              <td xml:lang="en" align="left" colspan="1" rowspan="1">zh-Hant</td>
+              <td align="left" colspan="1" rowspan="1">直 骨 刃 令 返 次 逸</td>
+            </tr>
+            <tr xml:lang="ja">
+              <td xml:lang="en" align="left" colspan="1" rowspan="1">ja</td>
+              <td align="left" colspan="1" rowspan="1">直 骨 刃 令 返 次 逸</td>
+            </tr>
+            <tr xml:lang="ko">
+              <td xml:lang="en" align="left" colspan="1" rowspan="1">ko</td>
+              <td align="left" colspan="1" rowspan="1">直 骨 刃 令 返 次 逸</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+    <section anchor="blocks" numbered="true" removeInRFC="false" toc="include" pn="section-4">
+      <name slugifiedName="name-block-elements">Block Elements</name>
+      <section anchor="paragraphs" numbered="true" removeInRFC="false" toc="include" pn="section-4.1">
+        <name slugifiedName="name-paragraphs-2">Paragraphs</name>
+        <t xml:lang="zh-Hans" indent="0" pn="section-4.1-1">互联网工程任务组负责制定互联网标准。</t>
+        <t xml:lang="zh-Hant" indent="0" pn="section-4.1-2">網際網路工程任務組負責制定網際網路標準。</t>
+        <t xml:lang="ja" indent="0" pn="section-4.1-3">インターネット技術特別調査委員会はインターネット標準を策定する。</t>
+        <t xml:lang="ko" indent="0" pn="section-4.1-4">국제 인터넷 표준화 기구는 인터넷 표준을 제정한다.</t>
+        <t indent="0" pn="section-4.1-5">A paragraph with no xml:lang of its own inherits the document
+        language, here English.</t>
+      </section>
+      <section anchor="lists" numbered="true" removeInRFC="false" toc="include" pn="section-4.2">
+        <name slugifiedName="name-lists">Lists</name>
+        <t indent="0" pn="section-4.2-1">Language on individual list items:</t>
+        <ul bare="false" empty="false" indent="3" spacing="normal" pn="section-4.2-2">
+          <li xml:lang="zh-Hans" pn="section-4.2-2.1">直接返回骨干网络</li>
+          <li xml:lang="zh-Hant" pn="section-4.2-2.2">直接返回骨幹網路</li>
+          <li xml:lang="ja" pn="section-4.2-2.3">直接、基幹ネットワークに返す</li>
+          <li xml:lang="ko" pn="section-4.2-2.4">기간망으로 직접 반환</li>
+        </ul>
+        <t indent="0" pn="section-4.2-3">Language on a whole list:</t>
+        <ol xml:lang="ja" indent="adaptive" spacing="normal" start="1" type="1" pn="section-4.2-4">
+          <li pn="section-4.2-4.1" derivedCounter="1.">一番目</li>
+          <li pn="section-4.2-4.2" derivedCounter="2.">二番目</li>
+          <li pn="section-4.2-4.3" derivedCounter="3.">三番目</li>
+        </ol>
+        <t indent="0" pn="section-4.2-5">Language on terms and definitions separately:</t>
+        <dl indent="3" newline="false" spacing="normal" pn="section-4.2-6">
+          <dt xml:lang="zh-Hans" pn="section-4.2-6.1">协议</dt>
+          <dd xml:lang="zh-Hant" pn="section-4.2-6.2">協定</dd>
+          <dt xml:lang="ja" pn="section-4.2-6.3">プロトコル</dt>
+          <dd xml:lang="ko" pn="section-4.2-6.4">프로토콜</dd>
+        </dl>
+      </section>
+      <section anchor="quotes" numbered="true" removeInRFC="false" toc="include" pn="section-4.3">
+        <name slugifiedName="name-quotations-and-asides">Quotations and Asides</name>
+        <blockquote xml:lang="zh-Hant" pn="section-4.3-1">千里之行，始於足下。</blockquote>
+        <blockquote xml:lang="zh-Hans" pn="section-4.3-2">千里之行，始于足下。</blockquote>
+        <blockquote xml:lang="ja" pn="section-4.3-3">千里の道も一歩から。</blockquote>
+        <blockquote xml:lang="ko" pn="section-4.3-4">천 리 길도 한 걸음부터.</blockquote>
+        <aside xml:lang="ja" pn="section-4.3-5">
+          <t indent="0" pn="section-4.3-5.1">補足：この段落は日本語です。</t>
+        </aside>
+      </section>
+      <section anchor="figures" numbered="true" removeInRFC="false" toc="include" pn="section-4.4">
+        <name slugifiedName="name-figures">Figures</name>
+        <figure anchor="fig-ja" xml:lang="ja" align="left" suppress-title="false" pn="figure-1">
+          <name slugifiedName="name-">直接接続の例</name>
+          <artwork type="ascii-art" align="left" pn="section-4.4-1.1">
++--------+        +--------+
+| 送信側 | -----&gt; | 受信側 |
++--------+        +--------+
+</artwork>
+        </figure>
+        <figure anchor="fig-ko" align="left" suppress-title="false" pn="figure-2">
+          <name xml:lang="ko" slugifiedName="name--2">직접 연결의 예</name>
+          <artwork type="ascii-art" xml:lang="ko" align="left" pn="section-4.4-2.1">
++--------+        +--------+
+| 송신자 | -----&gt; | 수신자 |
++--------+        +--------+
+</artwork>
+        </figure>
+      </section>
+    </section>
+    <section anchor="inline" numbered="true" removeInRFC="false" toc="include" pn="section-5">
+      <name slugifiedName="name-inline-elements">Inline Elements</name>
+      <t indent="0" pn="section-5-1">An English sentence can mix languages inline:
+      <em xml:lang="zh-Hans">直接</em> (Simplified Chinese),
+      <em xml:lang="zh-Hant">直接</em> (Traditional Chinese),
+      <strong xml:lang="ja">直接</strong> (Japanese), and
+      <tt xml:lang="ko">直接</tt> (Korean, in Hanja).</t>
+      <t xml:lang="ja" indent="0" pn="section-5-2">日本語の段落の中に<em xml:lang="zh-Hans">简体中文</em>、
+      <em xml:lang="zh-Hant">繁體中文</em>、<em xml:lang="ko">한국어</em>を
+      入れ子にすることもできる。</t>
+      <t indent="0" pn="section-5-3">Links can be tagged too:
+      <eref target="https://www.example.com/zh-hans" xml:lang="zh-Hans" brackets="none">示例网站</eref>,
+      <eref target="https://www.example.com/zh-hant" xml:lang="zh-Hant" brackets="none">範例網站</eref>,
+      <eref target="https://www.example.com/ja" xml:lang="ja" brackets="none">サンプルサイト</eref>,
+      <eref target="https://www.example.com/ko" xml:lang="ko" brackets="none">예시 사이트</eref>.</t>
+      <t indent="0" pn="section-5-4">So can cross-references with their own text:
+      <xref target="names-ja" xml:lang="ja" format="default" sectionFormat="of" derivedContent="Section 6.3">日本語の節</xref> and
+      <xref target="names-ko" xml:lang="ko" format="default" sectionFormat="of" derivedContent="Section 6.4">한국어 절</xref>.
+      References: <xref target="GB18030" format="default" sectionFormat="of" derivedContent="GB18030"/>, <xref target="CNS11643" format="default" sectionFormat="of" derivedContent="CNS11643"/>,
+      <xref target="JISX0213" format="default" sectionFormat="of" derivedContent="JISX0213"/>, <xref target="KSX1001" format="default" sectionFormat="of" derivedContent="KSX1001"/>.</t>
+    </section>
+    <section anchor="names" numbered="true" removeInRFC="false" toc="include" pn="section-6">
+      <name slugifiedName="name-section-names">Section Names</name>
+      <t indent="0" pn="section-6-1">The sections below have names in each language, which also
+      appear in the table of contents.</t>
+      <section anchor="names-zh-hans" numbered="true" removeInRFC="false" toc="include" pn="section-6.1">
+        <name xml:lang="zh-Hans" slugifiedName="name--3">简体中文的章节</name>
+        <t xml:lang="zh-Hans" indent="0" pn="section-6.1-1">本节的标题和正文都是简体中文。</t>
+      </section>
+      <section anchor="names-zh-hant" numbered="true" removeInRFC="false" toc="include" pn="section-6.2">
+        <name xml:lang="zh-Hant" slugifiedName="name--4">繁體中文的章節</name>
+        <t xml:lang="zh-Hant" indent="0" pn="section-6.2-1">本節的標題和內文都是繁體中文。</t>
+      </section>
+      <section anchor="names-ja" numbered="true" removeInRFC="false" toc="include" pn="section-6.3">
+        <name xml:lang="ja" slugifiedName="name--5">日本語の節</name>
+        <t xml:lang="ja" indent="0" pn="section-6.3-1">この節は見出しも本文も日本語です。</t>
+      </section>
+      <section anchor="names-ko" xml:lang="ko" numbered="true" removeInRFC="false" toc="include" pn="section-6.4">
+        <name slugifiedName="name--6">한국어 절</name>
+        <t indent="0" pn="section-6.4-1">이 절은 절 전체에 언어 태그가 지정되어 있습니다.</t>
+      </section>
+    </section>
+    <section anchor="contacts" numbered="true" removeInRFC="false" toc="include" pn="section-7">
+      <name slugifiedName="name-contacts">Contacts</name>
+      <t indent="0" pn="section-7-1">Inline contacts:
+      <contact fullname="李华" asciiFullname="Li Hua" xml:lang="zh-Hans"/>,
+      <contact fullname="林志明" asciiFullname="Lin Chih-Ming" xml:lang="zh-Hant"/>,
+      <contact fullname="鈴木 花子" asciiFullname="Hanako Suzuki" xml:lang="ja"/>, and
+      <contact fullname="박서연" asciiFullname="Park Seo-yeon" xml:lang="ko"/>.</t>
+      <t indent="0" pn="section-7-2">Contacts given in full:</t>
+      <contact fullname="李华" asciiFullname="Li Hua" xml:lang="zh-Hans">
+        <organization ascii="Example University" xml:lang="zh-Hans" showOnFrontPage="true">示例大学</organization>
+        <address>
+          <postal>
+            <street ascii="800 Dongchuan Road, Minhang District">闵行区东川路800号</street>
+            <city ascii="Shanghai">上海市</city>
+            <code>200240</code>
+            <country>China</country>
+          </postal>
+          <email>li@example.cn</email>
+        </address>
+      </contact>
+      <contact fullname="林志明" asciiFullname="Lin Chih-Ming">
+        <organization ascii="Example University" xml:lang="zh-Hant" showOnFrontPage="true">範例大學</organization>
+        <address xml:lang="zh-Hant">
+          <postal>
+            <postalLine>臺中市西屯區臺灣大道三段99號</postalLine>
+            <postalLine>Taiwan</postalLine>
+          </postal>
+          <email>lin@example.tw</email>
+        </address>
+      </contact>
+      <contact fullname="鈴木 花子" asciiFullname="Hanako Suzuki" xml:lang="ja">
+        <organization ascii="Example University" xml:lang="ja" showOnFrontPage="true">サンプル大学</organization>
+        <address>
+          <postal>
+            <street ascii="4-1-1 Nakanoshima, Kita-ku" xml:lang="ja">北区中之島4-1-1</street>
+            <region ascii="Osaka" xml:lang="ja">大阪府</region>
+            <code>530-0005</code>
+            <country>Japan</country>
+          </postal>
+          <email>suzuki@example.jp</email>
+        </address>
+      </contact>
+      <contact fullname="박서연" asciiFullname="Park Seo-yeon" xml:lang="ko">
+        <organization ascii="Example University" xml:lang="ko" showOnFrontPage="true">예시대학교</organization>
+        <address>
+          <postal>
+            <street ascii="55 Centum jungang-ro, Haeundae-gu">해운대구 센텀중앙로 55</street>
+            <city ascii="Busan">부산광역시</city>
+            <code>48058</code>
+            <country>South Korea</country>
+          </postal>
+          <email>park@example.kr</email>
+        </address>
+      </contact>
+    </section>
+    <section anchor="security" numbered="true" removeInRFC="false" toc="include" pn="section-8">
+      <name slugifiedName="name-security-considerations">Security Considerations</name>
+      <t indent="0" pn="section-8-1">This document is a test input and raises no security issues.</t>
+    </section>
+  </middle>
+  <back>
+    <references pn="section-9">
+      <name slugifiedName="name-informative-references">Informative References</name>
+      <reference anchor="GB18030" quoteTitle="true" derivedAnchor="GB18030">
+        <front>
+          <title ascii="Information technology - Chinese coded character set" xml:lang="zh-Hans">信息技术 中文编码字符集</title>
+          <author>
+            <organization ascii="Standardization Administration of China" xml:lang="zh-Hans" showOnFrontPage="true">国家标准化管理委员会</organization>
+          </author>
+          <date year="2022"/>
+        </front>
+        <refcontent>GB 18030-2022</refcontent>
+      </reference>
+      <reference anchor="CNS11643" quoteTitle="true" derivedAnchor="CNS11643">
+        <front>
+          <title ascii="Chinese Standard Interchange Code" xml:lang="zh-Hant">中文標準交換碼</title>
+          <author>
+            <organization ascii="Bureau of Standards, Metrology and Inspection" xml:lang="zh-Hant" showOnFrontPage="true">經濟部標準檢驗局</organization>
+          </author>
+          <date year="2007"/>
+        </front>
+        <refcontent>CNS 11643</refcontent>
+      </reference>
+      <reference anchor="JISX0213" quoteTitle="true" derivedAnchor="JISX0213">
+        <front>
+          <title ascii="7-bit and 8-bit double byte coded extended KANJI sets for information interchange" xml:lang="ja">7ビット及び8ビットの2バイト情報交換用符号化拡張漢字集合</title>
+          <author fullname="山田 一郎" asciiFullname="Ichiro Yamada" surname="山田" asciiSurname="Yamada" initials="一郎" asciiInitials="I." xml:lang="ja"/>
+          <date year="2004"/>
+        </front>
+        <refcontent>JIS X 0213:2004</refcontent>
+        <annotation xml:lang="ja">日本産業規格。</annotation>
+      </reference>
+      <reference anchor="KSX1001" quoteTitle="true" derivedAnchor="KSX1001">
+        <front>
+          <title ascii="Code for Information Interchange (Hangul and Hanja)" xml:lang="ko">정보 교환용 부호계 (한글 및 한자)</title>
+          <author>
+            <organization ascii="Korean Agency for Technology and Standards" xml:lang="ko" showOnFrontPage="true">국가기술표준원</organization>
+          </author>
+          <date year="2004"/>
+        </front>
+        <refcontent>KS X 1001:2004</refcontent>
+      </reference>
+    </references>
+    <section anchor="authors-addresses" numbered="false" removeInRFC="false" toc="include" pn="section-appendix.a">
+      <name slugifiedName="name-authors-addresses">Authors' Addresses</name>
+      <author fullname="王小明" asciiFullname="Wang Xiaoming" surname="王" asciiSurname="Wang" initials="小明" asciiInitials="X." xml:lang="zh-Hans">
+        <organization ascii="Example Technology Co., Ltd." xml:lang="zh-Hans" showOnFrontPage="true">示例科技有限公司</organization>
+        <address>
+          <postal>
+            <street ascii="1 Zhongguancun Street, Haidian District">海淀区中关村大街1号</street>
+            <city ascii="Beijing">北京市</city>
+            <code>100080</code>
+            <country>China</country>
+          </postal>
+          <email>wang@example.cn</email>
+        </address>
+      </author>
+      <author fullname="陳怡君" asciiFullname="Chen Yi-Chun" surname="陳" asciiSurname="Chen" initials="怡君" asciiInitials="Y." xml:lang="zh-Hant">
+        <organization ascii="Example Technology Inc." xml:lang="zh-Hant" showOnFrontPage="true">範例科技股份有限公司</organization>
+        <address>
+          <postal>
+            <street ascii="7 Xinyi Road Section 5, Xinyi District">信義區信義路五段7號</street>
+            <city ascii="Taipei">臺北市</city>
+            <code>110</code>
+            <country>Taiwan</country>
+          </postal>
+          <email>chen@example.tw</email>
+        </address>
+      </author>
+      <author fullname="田中 太郎" asciiFullname="Taro Tanaka" surname="田中" asciiSurname="Tanaka" initials="太郎" asciiInitials="T." xml:lang="ja">
+        <organization ascii="Example Corporation" xml:lang="ja" showOnFrontPage="true">株式会社サンプル</organization>
+        <address>
+          <postal>
+            <street ascii="1-2-3 Marunouchi, Chiyoda-ku">千代田区丸の内1-2-3</street>
+            <region ascii="Tokyo">東京都</region>
+            <code>100-0005</code>
+            <country>Japan</country>
+          </postal>
+          <email>tanaka@example.jp</email>
+        </address>
+      </author>
+      <author fullname="김민준" asciiFullname="Kim Min-jun" surname="김" asciiSurname="Kim" initials="민준" asciiInitials="M." xml:lang="ko">
+        <organization ascii="Example Co., Ltd." xml:lang="ko" showOnFrontPage="true">주식회사 예시</organization>
+        <address>
+          <postal>
+            <street ascii="110 Sejong-daero, Jung-gu">중구 세종대로 110</street>
+            <city ascii="Seoul">서울특별시</city>
+            <code>04524</code>
+            <country>South Korea</country>
+          </postal>
+          <email>kim@example.kr</email>
+        </address>
+      </author>
+    </section>
+  </back>
+</rfc>

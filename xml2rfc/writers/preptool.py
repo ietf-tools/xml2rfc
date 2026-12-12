@@ -2021,6 +2021,14 @@ class PrepToolWriter(BaseV3Writer):
                     slug = self.slugify_name('name-'+text)
                     name.set('slugifiedName', slug)
                 xref = self.element('xref', target=slug, format='title', derivedContent='')
+                # The entry is placed outside the section it refers to, so
+                # carry the language in effect for the name along with it.
+                for a in [name] + list(name.iterancestors()):
+                    lang = a.get('{%s}lang' % namespaces['xml'])
+                    if lang:
+                        if a.getparent() is not None:
+                            xref.set('{%s}lang' % namespaces['xml'], lang)
+                        break
                 cc = copy_reduce(name)
                 xref.text = cc.text
                 xref.extend(cc.getchildren())

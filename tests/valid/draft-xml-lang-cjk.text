@@ -1,0 +1,485 @@
+
+
+
+
+Network Working Group                                  小明 王 (X. Wang)
+Internet-Draft           示例科技有限公司 (Example Technology Co., Ltd.)
+Intended status: Informational                         怡君 陳 (Y. Chen)
+Expires: June 15, 2027    範例科技股份有限公司 (Example Technology Inc.)
+                                                   太郎 田中 (T. Tanaka)
+                                  株式会社サンプル (Example Corporation)
+                                                        민준 김 (M. Kim)
+                                       주식회사 예시 (Example Co., Ltd.)
+                                                       December 12, 2026
+
+
+          Language Tagging Test: Chinese, Japanese, and Korean
+                         draft-xml-lang-cjk-00
+
+Abstract
+
+   This document exercises the xml:lang attribute with Simplified
+   Chinese, Traditional Chinese, Japanese, and Korean text.  It is a
+   test input for xml2rfc and is not intended for publication.
+
+   本文档用于测试语言标记。
+
+   本文件用於測試語言標記。
+
+   この文書は言語タグのテスト用です。
+
+   이 문서는 언어 태그를 시험하기 위한 것입니다.
+
+Status of This Memo
+
+   This Internet-Draft is submitted in full conformance with the
+   provisions of BCP 78 and BCP 79.
+
+   Internet-Drafts are working documents of the Internet Engineering
+   Task Force (IETF).  Note that other groups may also distribute
+   working documents as Internet-Drafts.  The list of current Internet-
+   Drafts is at https://datatracker.ietf.org/drafts/current/.
+
+   Internet-Drafts are draft documents valid for a maximum of six months
+   and may be updated, replaced, or obsoleted by other documents at any
+   time.  It is inappropriate to use Internet-Drafts as reference
+   material or to cite them other than as "work in progress."
+
+   This Internet-Draft will expire on June 15, 2027.
+
+Copyright Notice
+
+   Copyright (c) 2026 IETF Trust and the persons identified as the
+   document authors.  All rights reserved.
+
+   This document is subject to BCP 78 and the IETF Trust's Legal
+   Provisions Relating to IETF Documents (https://trustee.ietf.org/
+   license-info) in effect on the date of publication of this document.
+   Please review these documents carefully, as they describe your rights
+   and restrictions with respect to this document.
+
+Table of Contents
+
+   1.  Introduction
+   2.  Unified Han Characters
+   3.  Repeated Text Runs
+     3.1.  Paragraphs
+     3.2.  List Items
+     3.3.  Definitions
+     3.4.  Quotations
+     3.5.  Inline
+     3.6.  Table Rows
+   4.  Block Elements
+     4.1.  Paragraphs
+     4.2.  Lists
+     4.3.  Quotations and Asides
+     4.4.  Figures
+   5.  Inline Elements
+   6.  Section Names
+     6.1.  简体中文的章节
+     6.2.  繁體中文的章節
+     6.3.  日本語の節
+     6.4.  한국어 절
+   7.  Contacts
+   8.  Security Considerations
+   9.  Informative References
+   Authors' Addresses
+
+1.  Introduction
+
+   Unicode assigns a single code point to many Han characters that are
+   written differently in different regions.  Plain text cannot say
+   which form is wanted; the language of the surrounding content
+   decides.  In HTML that information is carried by the lang attribute,
+   which xml2rfc derives from xml:lang in the source.
+
+   Each section below repeats the same content in four languages:
+
+   zh-Hans  简体中文
+
+   zh-Hant  繁體中文
+
+   ja  日本語
+
+   ko  한국어
+
+2.  Unified Han Characters
+
+   Every row of Table 1 holds one code point four times.  Only the
+   language tag differs between the cells, so any visible difference
+   comes from language-specific glyph selection.
+
+           +============+=========+=========+======+======+
+           | Code Point |zh-Hans  |zh-Hant  |ja    |ko    |
+           +============+=========+=========+======+======+
+           | U+76F4     |直        |直        |直     |直     |
+           +------------+---------+---------+------+------+
+           | U+9AA8     |骨        |骨        |骨     |骨     |
+           +------------+---------+---------+------+------+
+           | U+5203     |刃        |刃        |刃     |刃     |
+           +------------+---------+---------+------+------+
+           | U+4EE4     |令        |令        |令     |令     |
+           +------------+---------+---------+------+------+
+           | U+8FD4     |返        |返        |返     |返     |
+           +------------+---------+---------+------+------+
+           | U+6B21     |次        |次        |次     |次     |
+           +------------+---------+---------+------+------+
+           | U+9038     |逸        |逸        |逸     |逸     |
+           +------------+---------+---------+------+------+
+           | First four |直骨刃令     |直骨刃令     |直骨刃令    |直骨刃令    |
+           +------------+---------+---------+------+------+
+
+             Table 1: The Same Code Points in Four Languages
+
+3.  Repeated Text Runs
+
+   The elements in this section all hold the same run of text, the
+   characters of Table 1 separated by spaces.  Within each group only
+   the language tag differs.
+
+3.1.  Paragraphs
+
+   直 骨 刃 令 返 次 逸
+
+   直 骨 刃 令 返 次 逸
+
+   直 骨 刃 令 返 次 逸
+
+   直 骨 刃 令 返 次 逸
+
+   For comparison, the same run with no language tag of its own, which
+   inherits the document language:
+
+   直 骨 刃 令 返 次 逸
+
+3.2.  List Items
+
+   *  直 骨 刃 令 返 次 逸
+
+   *  直 骨 刃 令 返 次 逸
+
+   *  直 骨 刃 令 返 次 逸
+
+   *  直 骨 刃 令 返 次 逸
+
+   1.  直 骨 刃 令 返 次 逸
+
+   2.  直 骨 刃 令 返 次 逸
+
+   3.  直 骨 刃 令 返 次 逸
+
+   4.  直 骨 刃 令 返 次 逸
+
+3.3.  Definitions
+
+   zh-Hans  直 骨 刃 令 返 次 逸
+
+   zh-Hant  直 骨 刃 令 返 次 逸
+
+   ja  直 骨 刃 令 返 次 逸
+
+   ko  直 骨 刃 令 返 次 逸
+
+3.4.  Quotations
+
+   |  直 骨 刃 令 返 次 逸
+
+   |  直 骨 刃 令 返 次 逸
+
+   |  直 骨 刃 令 返 次 逸
+
+   |  直 骨 刃 令 返 次 逸
+
+3.5.  Inline
+
+   Emphasis: _直 骨 刃 令 返 次 逸_ (zh-Hans), _直 骨 刃 令 返 次 逸_ (zh-Hant), _直 骨
+   刃 令 返 次 逸_ (ja), _直 骨 刃 令 返 次 逸_ (ko).
+
+   Strong: *直 骨 刃 令 返 次 逸* (zh-Hans), *直 骨 刃 令 返 次 逸* (zh-Hant), *直 骨 刃
+   令 返 次 逸* (ja), *直 骨 刃 令 返 次 逸* (ko).
+
+   Fixed width: 直 骨 刃 令 返 次 逸 (zh-Hans), 直 骨 刃 令 返 次 逸 (zh-Hant), 直 骨 刃
+   令 返 次 逸 (ja), 直 骨 刃 令 返 次 逸 (ko).
+
+3.6.  Table Rows
+
+                     +==========+===============+
+                     | Language |Text           |
+                     +==========+===============+
+                     | zh-Hans  |直 骨 刃 令 返 次 逸       |
+                     +----------+---------------+
+                     | zh-Hant  |直 骨 刃 令 返 次 逸       |
+                     +----------+---------------+
+                     | ja       |直 骨 刃 令 返 次 逸       |
+                     +----------+---------------+
+                     | ko       |直 骨 刃 令 返 次 逸       |
+                     +----------+---------------+
+
+                       Table 2: One Language per Row
+
+4.  Block Elements
+
+4.1.  Paragraphs
+
+   互联网工程任务组负责制定互联网标准。
+
+   網際網路工程任務組負責制定網際網路標準。
+
+   インターネット技術特別調査委員会はインターネット標準を策定する。
+
+   국제 인터넷 표준화 기구는 인터넷 표준을 제정한다.
+
+   A paragraph with no xml:lang of its own inherits the document
+   language, here English.
+
+4.2.  Lists
+
+   Language on individual list items:
+
+   *  直接返回骨干网络
+
+   *  直接返回骨幹網路
+
+   *  直接、基幹ネットワークに返す
+
+   *  기간망으로 직접 반환
+
+   Language on a whole list:
+
+   1.  一番目
+
+   2.  二番目
+
+   3.  三番目
+
+   Language on terms and definitions separately:
+
+   协议  協定
+
+   プロトコル  프로토콜
+
+4.3.  Quotations and Asides
+
+   |  千里之行，始於足下。
+
+   |  千里之行，始于足下。
+
+   |  千里の道も一歩から。
+
+   |  천 리 길도 한 걸음부터.
+
+      |  補足：この段落は日本語です。
+
+4.4.  Figures
+
+   +--------+        +--------+
+   | 送信側 | -----> | 受信側 |
+   +--------+        +--------+
+
+                              Figure 1: 直接接続の例
+
+   +--------+        +--------+
+   | 송신자 | -----> | 수신자 |
+   +--------+        +--------+
+
+                             Figure 2: 직접 연결의 예
+
+5.  Inline Elements
+
+   An English sentence can mix languages inline: _直接_ (Simplified
+   Chinese), _直接_ (Traditional Chinese), *直接* (Japanese), and 直接
+   (Korean, in Hanja).
+
+   日本語の段落の中に_简体中文_、 _繁體中文_、_한국어_を 入れ子にすることもできる。
+
+   Links can be tagged too: 示例网站 (https://www.example.com/zh-hans), 範例網站
+   (https://www.example.com/zh-hant), サンプルサイト (https://www.example.com/
+   ja), 예시 사이트 (https://www.example.com/ko).
+
+   So can cross-references with their own text: 日本語の節 (Section 6.3) and
+   한국어 절 (Section 6.4).  References: [GB18030], [CNS11643], [JISX0213],
+   [KSX1001].
+
+6.  Section Names
+
+   The sections below have names in each language, which also appear in
+   the table of contents.
+
+6.1.  简体中文的章节
+
+   本节的标题和正文都是简体中文。
+
+6.2.  繁體中文的章節
+
+   本節的標題和內文都是繁體中文。
+
+6.3.  日本語の節
+
+   この節は見出しも本文も日本語です。
+
+6.4.  한국어 절
+
+   이 절은 절 전체에 언어 태그가 지정되어 있습니다.
+
+7.  Contacts
+
+   Inline contacts: 李华 (Li Hua), 林志明 (Lin Chih-Ming), 鈴木 花子 (Hanako
+   Suzuki), and 박서연 (Park Seo-yeon).
+
+   Contacts given in full:
+
+   Li Hua
+   Example University
+   800 Dongchuan Road, Minhang District
+   Shanghai
+   200240
+   China
+   Email: li@example.cn
+
+   Additional contact information:
+
+      李华
+      China
+      200240
+      上海市
+      闵行区东川路800号
+      示例大学
+
+
+   Lin Chih-Ming
+   Example University
+   臺中市西屯區臺灣大道三段99號
+   Taiwan
+   Email: lin@example.tw
+
+   Additional contact information:
+
+      林志明
+      Taiwan
+      臺中市西屯區臺灣大道三段99號
+      範例大學
+
+
+   Hanako Suzuki
+   Example University
+   4-1-1 Nakanoshima, Kita-ku, Osaka
+   530-0005
+   Japan
+   Email: suzuki@example.jp
+
+   Additional contact information:
+
+      鈴木 花子
+      Japan
+      〒530-0005
+      大阪府
+      北区中之島4-1-1
+      サンプル大学
+
+
+   Park Seo-yeon
+   Example University
+   55 Centum jungang-ro, Haeundae-gu
+   Busan
+   48058
+   South Korea
+   Email: park@example.kr
+
+   Additional contact information:
+
+      박서연
+      South Korea
+      부산광역시
+      해운대구 센텀중앙로 55
+      예시대학교
+      48058
+
+
+8.  Security Considerations
+
+   This document is a test input and raises no security issues.
+
+9.  Informative References
+
+   [GB18030]  国家标准化管理委员会 (Standardization Administration of China),
+              "信息技术 中文编码字符集", GB 18030-2022, 2022.
+
+   [CNS11643] 經濟部標準檢驗局 (Bureau of Standards, Metrology and Inspection),
+              "中文標準交換碼", CNS 11643, 2007.
+
+   [JISX0213] 山田, 一郎 (Yamada, I.), "7ビット及び8ビットの2バイト情報交換用符号化拡張漢字集合", JIS
+              X 0213:2004, 2004.  日本産業規格。
+
+   [KSX1001]  국가기술표준원 (Korean Agency for Technology and Standards), "정보
+              교환용 부호계 (한글 및 한자)", KS X 1001:2004, 2004.
+
+Authors' Addresses
+
+   Wang Xiaoming
+   Example Technology Co., Ltd.
+   1 Zhongguancun Street, Haidian District
+   Beijing
+   100080
+   China
+   Email: wang@example.cn
+
+   Additional contact information:
+
+      王小明
+      China
+      100080
+      北京市
+      海淀区中关村大街1号
+      示例科技有限公司
+
+
+   Chen Yi-Chun
+   Example Technology Inc.
+   7 Xinyi Road Section 5, Xinyi District
+   Taipei,  110
+   Taiwan
+   Email: chen@example.tw
+
+   Additional contact information:
+
+      陳怡君
+      Taiwan
+      110
+      臺北市
+      信義區信義路五段7號
+      範例科技股份有限公司
+
+
+   Taro Tanaka
+   Example Corporation
+   1-2-3 Marunouchi, Chiyoda-ku, Tokyo
+   100-0005
+   Japan
+   Email: tanaka@example.jp
+
+   Additional contact information:
+
+      田中 太郎
+      Japan
+      〒100-0005
+      東京都
+      千代田区丸の内1-2-3
+      株式会社サンプル
+
+
+   Kim Min-jun
+   Example Co., Ltd.
+   110 Sejong-daero, Jung-gu
+   Seoul
+   04524
+   South Korea
+   Email: kim@example.kr
+
+   Additional contact information:
+
+      김민준
+      South Korea
+      서울특별시
+      중구 세종대로 110
+      주식회사 예시
+      04524
